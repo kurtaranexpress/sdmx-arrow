@@ -1,0 +1,10 @@
+{
+  "windows_overlay_sha256": "f2f0a504628a93c5b65036d87bdde87b69eb53c51708c3c0e4ac13fd3e6721d4",
+  "process": "w3wp",
+  "candidate_stopped": true,
+  "scope": "Windows Server 2025 IIS in-process; SQL Server 2022 LocalDB (not remote SQL Server); same synthetic fixture",
+  "stock_tree_sha256": "94ff8b8b3a6156ebe2366da79b90b9ce389971d10a218d66ef736f243948f8d3",
+  "stock_restarted": true,
+  "stock_tree_unchanged": true,
+  "source_commit": "d4b2068d5b68490ac8ba3c6ea30bcc12f096a274"
+}

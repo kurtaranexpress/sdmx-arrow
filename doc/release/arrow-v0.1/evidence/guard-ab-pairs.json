@@ -1,0 +1,466 @@
+[
+  {
+    "pair": 1,
+    "variant": "before",
+    "baseline_adapter_commit": "c885decdcbd2b2bb757feb40c165c170348a10b0",
+    "integration_commit": "085bce601d2fa8a5ca0387be3b612f5effe9ce5d",
+    "run_id": "50634581183",
+    "scope": "same isolated SQL/stock host/loopback; fictional publicly confirmed fixture",
+    "fixture_sha256": "984f57a28866667b0ca97e6078625710eb7771329c575373cf0c27f321ddf053",
+    "warmups": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 250000,
+        "batches": 8,
+        "bytes": 1516664,
+        "verified": true,
+        "first_byte_ms": 915.5698449999932,
+        "elapsed_ms": 8255.208044000028,
+        "server_cpu_ms": 8520.0,
+        "client_decode_ms": 74.65844099999686,
+        "client_ready_ms": 8329.866485000024,
+        "query_sha256": "42f7b5309d8a162bb2c6dff2ff0569f08bb5944b11218b25c25e895d49b2923a",
+        "body_sha256": "7ccc926227e99ebb8ade8fc7390841b3e28dd431f3f3dc3fbaee948ac9611e82"
+      }
+    ],
+    "results": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 50000,
+        "batches": 2,
+        "bytes": 377344,
+        "verified": true,
+        "first_byte_ms": 186.9985300000394,
+        "elapsed_ms": 3912.9782270000533,
+        "server_cpu_ms": 2130.0,
+        "client_decode_ms": 5.676026000003276,
+        "client_ready_ms": 3918.6542530000565,
+        "query_sha256": "40bf9c80d7991faf20e5bc61199a6a7100968adc3ada6dbb2aa7cdc74cd36965",
+        "body_sha256": "b26fe336662414ebbb8946801ee09a5f28c8442a819f7af17825c232949275c1"
+      },
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 2000000,
+        "batches": 62,
+        "bytes": 11534664,
+        "verified": true,
+        "first_byte_ms": 103.4141079999813,
+        "elapsed_ms": 13808.54674599999,
+        "server_cpu_ms": 14650.0,
+        "client_decode_ms": 108.30753899995216,
+        "client_ready_ms": 13916.854284999943,
+        "query_sha256": "9085569010ba2c796802b1c8c23a763a127c62df424ac5fed5030b79b04dca15",
+        "body_sha256": "f45d94476a94311ce8f52558c4a4c0c5f6fde20f58d122abc51d3cb951f81f9e"
+      }
+    ]
+  },
+  {
+    "pair": 1,
+    "variant": "guarded",
+    "baseline_adapter_commit": "c885decdcbd2b2bb757feb40c165c170348a10b0",
+    "integration_commit": "085bce601d2fa8a5ca0387be3b612f5effe9ce5d",
+    "run_id": "50634581183",
+    "scope": "same isolated SQL/stock host/loopback; fictional publicly confirmed fixture",
+    "fixture_sha256": "984f57a28866667b0ca97e6078625710eb7771329c575373cf0c27f321ddf053",
+    "warmups": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 250000,
+        "batches": 8,
+        "bytes": 1516664,
+        "verified": true,
+        "first_byte_ms": 844.1101430000231,
+        "elapsed_ms": 7854.559862000031,
+        "server_cpu_ms": 8130.0,
+        "client_decode_ms": 64.46157699997457,
+        "client_ready_ms": 7919.021439000006,
+        "query_sha256": "42f7b5309d8a162bb2c6dff2ff0569f08bb5944b11218b25c25e895d49b2923a",
+        "body_sha256": "7ccc926227e99ebb8ade8fc7390841b3e28dd431f3f3dc3fbaee948ac9611e82"
+      }
+    ],
+    "results": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 50000,
+        "batches": 2,
+        "bytes": 377344,
+        "verified": true,
+        "first_byte_ms": 169.6891899999855,
+        "elapsed_ms": 3918.696548000014,
+        "server_cpu_ms": 2110.0,
+        "client_decode_ms": 5.358635999982653,
+        "client_ready_ms": 3924.0551839999966,
+        "query_sha256": "40bf9c80d7991faf20e5bc61199a6a7100968adc3ada6dbb2aa7cdc74cd36965",
+        "body_sha256": "b26fe336662414ebbb8946801ee09a5f28c8442a819f7af17825c232949275c1"
+      },
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 2000000,
+        "batches": 62,
+        "bytes": 11534664,
+        "verified": true,
+        "first_byte_ms": 90.96577399998296,
+        "elapsed_ms": 13930.176855000012,
+        "server_cpu_ms": 14840.0,
+        "client_decode_ms": 107.73094200004607,
+        "client_ready_ms": 14037.907797000058,
+        "query_sha256": "9085569010ba2c796802b1c8c23a763a127c62df424ac5fed5030b79b04dca15",
+        "body_sha256": "f45d94476a94311ce8f52558c4a4c0c5f6fde20f58d122abc51d3cb951f81f9e"
+      }
+    ]
+  },
+  {
+    "pair": 2,
+    "variant": "before",
+    "baseline_adapter_commit": "c885decdcbd2b2bb757feb40c165c170348a10b0",
+    "integration_commit": "085bce601d2fa8a5ca0387be3b612f5effe9ce5d",
+    "run_id": "50634581183",
+    "scope": "same isolated SQL/stock host/loopback; fictional publicly confirmed fixture",
+    "fixture_sha256": "984f57a28866667b0ca97e6078625710eb7771329c575373cf0c27f321ddf053",
+    "warmups": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 250000,
+        "batches": 8,
+        "bytes": 1516664,
+        "verified": true,
+        "first_byte_ms": 850.4159240000035,
+        "elapsed_ms": 7934.727938000037,
+        "server_cpu_ms": 8250.0,
+        "client_decode_ms": 66.03738199999043,
+        "client_ready_ms": 8000.765320000028,
+        "query_sha256": "42f7b5309d8a162bb2c6dff2ff0569f08bb5944b11218b25c25e895d49b2923a",
+        "body_sha256": "7ccc926227e99ebb8ade8fc7390841b3e28dd431f3f3dc3fbaee948ac9611e82"
+      }
+    ],
+    "results": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 50000,
+        "batches": 2,
+        "bytes": 377344,
+        "verified": true,
+        "first_byte_ms": 169.6786250000173,
+        "elapsed_ms": 3948.440197000025,
+        "server_cpu_ms": 2080.0,
+        "client_decode_ms": 5.494677999990927,
+        "client_ready_ms": 3953.934875000016,
+        "query_sha256": "40bf9c80d7991faf20e5bc61199a6a7100968adc3ada6dbb2aa7cdc74cd36965",
+        "body_sha256": "b26fe336662414ebbb8946801ee09a5f28c8442a819f7af17825c232949275c1"
+      },
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 2000000,
+        "batches": 62,
+        "bytes": 11534664,
+        "verified": true,
+        "first_byte_ms": 90.9291939999548,
+        "elapsed_ms": 13872.859930000004,
+        "server_cpu_ms": 14820.0,
+        "client_decode_ms": 107.5146240000322,
+        "client_ready_ms": 13980.374554000036,
+        "query_sha256": "9085569010ba2c796802b1c8c23a763a127c62df424ac5fed5030b79b04dca15",
+        "body_sha256": "f45d94476a94311ce8f52558c4a4c0c5f6fde20f58d122abc51d3cb951f81f9e"
+      }
+    ]
+  },
+  {
+    "pair": 2,
+    "variant": "guarded",
+    "baseline_adapter_commit": "c885decdcbd2b2bb757feb40c165c170348a10b0",
+    "integration_commit": "085bce601d2fa8a5ca0387be3b612f5effe9ce5d",
+    "run_id": "50634581183",
+    "scope": "same isolated SQL/stock host/loopback; fictional publicly confirmed fixture",
+    "fixture_sha256": "984f57a28866667b0ca97e6078625710eb7771329c575373cf0c27f321ddf053",
+    "warmups": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 250000,
+        "batches": 8,
+        "bytes": 1516664,
+        "verified": true,
+        "first_byte_ms": 854.4971270000019,
+        "elapsed_ms": 8104.371273000026,
+        "server_cpu_ms": 8340.0,
+        "client_decode_ms": 64.99112700004162,
+        "client_ready_ms": 8169.362400000067,
+        "query_sha256": "42f7b5309d8a162bb2c6dff2ff0569f08bb5944b11218b25c25e895d49b2923a",
+        "body_sha256": "7ccc926227e99ebb8ade8fc7390841b3e28dd431f3f3dc3fbaee948ac9611e82"
+      }
+    ],
+    "results": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 50000,
+        "batches": 2,
+        "bytes": 377344,
+        "verified": true,
+        "first_byte_ms": 172.03561100001252,
+        "elapsed_ms": 3891.6220830000157,
+        "server_cpu_ms": 2110.0,
+        "client_decode_ms": 5.464104999987285,
+        "client_ready_ms": 3897.086188000003,
+        "query_sha256": "40bf9c80d7991faf20e5bc61199a6a7100968adc3ada6dbb2aa7cdc74cd36965",
+        "body_sha256": "b26fe336662414ebbb8946801ee09a5f28c8442a819f7af17825c232949275c1"
+      },
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 2000000,
+        "batches": 62,
+        "bytes": 11534664,
+        "verified": true,
+        "first_byte_ms": 87.5171569999793,
+        "elapsed_ms": 13698.111012000027,
+        "server_cpu_ms": 14750.0,
+        "client_decode_ms": 121.21084299997165,
+        "client_ready_ms": 13819.321854999998,
+        "query_sha256": "9085569010ba2c796802b1c8c23a763a127c62df424ac5fed5030b79b04dca15",
+        "body_sha256": "f45d94476a94311ce8f52558c4a4c0c5f6fde20f58d122abc51d3cb951f81f9e"
+      }
+    ]
+  },
+  {
+    "pair": 3,
+    "variant": "before",
+    "baseline_adapter_commit": "c885decdcbd2b2bb757feb40c165c170348a10b0",
+    "integration_commit": "085bce601d2fa8a5ca0387be3b612f5effe9ce5d",
+    "run_id": "50634581183",
+    "scope": "same isolated SQL/stock host/loopback; fictional publicly confirmed fixture",
+    "fixture_sha256": "984f57a28866667b0ca97e6078625710eb7771329c575373cf0c27f321ddf053",
+    "warmups": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 250000,
+        "batches": 8,
+        "bytes": 1516664,
+        "verified": true,
+        "first_byte_ms": 855.5864900000643,
+        "elapsed_ms": 7896.7083490000505,
+        "server_cpu_ms": 8370.0,
+        "client_decode_ms": 68.50878600005217,
+        "client_ready_ms": 7965.217135000103,
+        "query_sha256": "42f7b5309d8a162bb2c6dff2ff0569f08bb5944b11218b25c25e895d49b2923a",
+        "body_sha256": "7ccc926227e99ebb8ade8fc7390841b3e28dd431f3f3dc3fbaee948ac9611e82"
+      }
+    ],
+    "results": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 50000,
+        "batches": 2,
+        "bytes": 377344,
+        "verified": true,
+        "first_byte_ms": 168.5925250000082,
+        "elapsed_ms": 3942.8025239999442,
+        "server_cpu_ms": 2130.0,
+        "client_decode_ms": 5.663057999981902,
+        "client_ready_ms": 3948.465581999926,
+        "query_sha256": "40bf9c80d7991faf20e5bc61199a6a7100968adc3ada6dbb2aa7cdc74cd36965",
+        "body_sha256": "b26fe336662414ebbb8946801ee09a5f28c8442a819f7af17825c232949275c1"
+      },
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 2000000,
+        "batches": 62,
+        "bytes": 11534664,
+        "verified": true,
+        "first_byte_ms": 88.90901100005522,
+        "elapsed_ms": 13956.273759000054,
+        "server_cpu_ms": 15000.0,
+        "client_decode_ms": 107.90451899993059,
+        "client_ready_ms": 14064.178277999985,
+        "query_sha256": "9085569010ba2c796802b1c8c23a763a127c62df424ac5fed5030b79b04dca15",
+        "body_sha256": "f45d94476a94311ce8f52558c4a4c0c5f6fde20f58d122abc51d3cb951f81f9e"
+      }
+    ]
+  },
+  {
+    "pair": 3,
+    "variant": "guarded",
+    "baseline_adapter_commit": "c885decdcbd2b2bb757feb40c165c170348a10b0",
+    "integration_commit": "085bce601d2fa8a5ca0387be3b612f5effe9ce5d",
+    "run_id": "50634581183",
+    "scope": "same isolated SQL/stock host/loopback; fictional publicly confirmed fixture",
+    "fixture_sha256": "984f57a28866667b0ca97e6078625710eb7771329c575373cf0c27f321ddf053",
+    "warmups": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 250000,
+        "batches": 8,
+        "bytes": 1516664,
+        "verified": true,
+        "first_byte_ms": 882.207042999994,
+        "elapsed_ms": 8167.860094000048,
+        "server_cpu_ms": 8820.0,
+        "client_decode_ms": 64.61048199992092,
+        "client_ready_ms": 8232.470575999969,
+        "query_sha256": "42f7b5309d8a162bb2c6dff2ff0569f08bb5944b11218b25c25e895d49b2923a",
+        "body_sha256": "7ccc926227e99ebb8ade8fc7390841b3e28dd431f3f3dc3fbaee948ac9611e82"
+      }
+    ],
+    "results": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 50000,
+        "batches": 2,
+        "bytes": 377344,
+        "verified": true,
+        "first_byte_ms": 188.0863879999879,
+        "elapsed_ms": 3921.0345400000506,
+        "server_cpu_ms": 2160.0,
+        "client_decode_ms": 5.545258999973157,
+        "client_ready_ms": 3926.5797990000237,
+        "query_sha256": "40bf9c80d7991faf20e5bc61199a6a7100968adc3ada6dbb2aa7cdc74cd36965",
+        "body_sha256": "b26fe336662414ebbb8946801ee09a5f28c8442a819f7af17825c232949275c1"
+      },
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 2000000,
+        "batches": 62,
+        "bytes": 11534664,
+        "verified": true,
+        "first_byte_ms": 88.11019099994155,
+        "elapsed_ms": 13476.200445999893,
+        "server_cpu_ms": 14490.0,
+        "client_decode_ms": 110.089597999945,
+        "client_ready_ms": 13586.290043999838,
+        "query_sha256": "9085569010ba2c796802b1c8c23a763a127c62df424ac5fed5030b79b04dca15",
+        "body_sha256": "f45d94476a94311ce8f52558c4a4c0c5f6fde20f58d122abc51d3cb951f81f9e"
+      }
+    ]
+  },
+  {
+    "pair": 4,
+    "variant": "before",
+    "baseline_adapter_commit": "c885decdcbd2b2bb757feb40c165c170348a10b0",
+    "integration_commit": "085bce601d2fa8a5ca0387be3b612f5effe9ce5d",
+    "run_id": "50634581183",
+    "scope": "same isolated SQL/stock host/loopback; fictional publicly confirmed fixture",
+    "fixture_sha256": "984f57a28866667b0ca97e6078625710eb7771329c575373cf0c27f321ddf053",
+    "warmups": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 250000,
+        "batches": 8,
+        "bytes": 1516664,
+        "verified": true,
+        "first_byte_ms": 892.4751499999957,
+        "elapsed_ms": 7650.945122999929,
+        "server_cpu_ms": 7780.0,
+        "client_decode_ms": 64.54358199994203,
+        "client_ready_ms": 7715.488704999871,
+        "query_sha256": "42f7b5309d8a162bb2c6dff2ff0569f08bb5944b11218b25c25e895d49b2923a",
+        "body_sha256": "7ccc926227e99ebb8ade8fc7390841b3e28dd431f3f3dc3fbaee948ac9611e82"
+      }
+    ],
+    "results": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 50000,
+        "batches": 2,
+        "bytes": 377344,
+        "verified": true,
+        "first_byte_ms": 169.61263500002133,
+        "elapsed_ms": 3934.956529000033,
+        "server_cpu_ms": 2170.0,
+        "client_decode_ms": 5.654069000001982,
+        "client_ready_ms": 3940.6105980000348,
+        "query_sha256": "40bf9c80d7991faf20e5bc61199a6a7100968adc3ada6dbb2aa7cdc74cd36965",
+        "body_sha256": "b26fe336662414ebbb8946801ee09a5f28c8442a819f7af17825c232949275c1"
+      },
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 2000000,
+        "batches": 62,
+        "bytes": 11534664,
+        "verified": true,
+        "first_byte_ms": 113.08829899996908,
+        "elapsed_ms": 13756.722179000008,
+        "server_cpu_ms": 14570.0,
+        "client_decode_ms": 108.34347200000138,
+        "client_ready_ms": 13865.065651000008,
+        "query_sha256": "9085569010ba2c796802b1c8c23a763a127c62df424ac5fed5030b79b04dca15",
+        "body_sha256": "f45d94476a94311ce8f52558c4a4c0c5f6fde20f58d122abc51d3cb951f81f9e"
+      }
+    ]
+  },
+  {
+    "pair": 4,
+    "variant": "guarded",
+    "baseline_adapter_commit": "c885decdcbd2b2bb757feb40c165c170348a10b0",
+    "integration_commit": "085bce601d2fa8a5ca0387be3b612f5effe9ce5d",
+    "run_id": "50634581183",
+    "scope": "same isolated SQL/stock host/loopback; fictional publicly confirmed fixture",
+    "fixture_sha256": "984f57a28866667b0ca97e6078625710eb7771329c575373cf0c27f321ddf053",
+    "warmups": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 250000,
+        "batches": 8,
+        "bytes": 1516664,
+        "verified": true,
+        "first_byte_ms": 865.694617000031,
+        "elapsed_ms": 7913.1267120000075,
+        "server_cpu_ms": 8280.0,
+        "client_decode_ms": 88.65418499999578,
+        "client_ready_ms": 8001.780897000003,
+        "query_sha256": "42f7b5309d8a162bb2c6dff2ff0569f08bb5944b11218b25c25e895d49b2923a",
+        "body_sha256": "7ccc926227e99ebb8ade8fc7390841b3e28dd431f3f3dc3fbaee948ac9611e82"
+      }
+    ],
+    "results": [
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 50000,
+        "batches": 2,
+        "bytes": 377344,
+        "verified": true,
+        "first_byte_ms": 171.48405700004332,
+        "elapsed_ms": 3945.7607420000613,
+        "server_cpu_ms": 2130.0,
+        "client_decode_ms": 6.689412000014272,
+        "client_ready_ms": 3952.4501540000756,
+        "query_sha256": "40bf9c80d7991faf20e5bc61199a6a7100968adc3ada6dbb2aa7cdc74cd36965",
+        "body_sha256": "b26fe336662414ebbb8946801ee09a5f28c8442a819f7af17825c232949275c1"
+      },
+      {
+        "fixture": "scale",
+        "profile": "DictionaryZstd",
+        "observations": 2000000,
+        "batches": 62,
+        "bytes": 11534664,
+        "verified": true,
+        "first_byte_ms": 90.01275699995404,
+        "elapsed_ms": 13734.103002999973,
+        "server_cpu_ms": 14660.0,
+        "client_decode_ms": 116.32548400007181,
+        "client_ready_ms": 13850.428487000045,
+        "query_sha256": "9085569010ba2c796802b1c8c23a763a127c62df424ac5fed5030b79b04dca15",
+        "body_sha256": "f45d94476a94311ce8f52558c4a4c0c5f6fde20f58d122abc51d3cb951f81f9e"
+      }
+    ]
+  }
+]

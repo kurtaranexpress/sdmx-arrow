@@ -1,0 +1,345 @@
+{
+  "scan_run": "50679356227",
+  "scan_utc": "2026-12-21",
+  "organisations": {
+    "OECD": {
+      "source": "https://sdmx.oecd.org/public/rest/v2/structure/datastructure/*/*/~",
+      "seconds": 0.2,
+      "summary": {
+        "dsds": 455,
+        "semver": 0,
+        "sdmx30_only_any": 0,
+        "several_measures": 0,
+        "measure_count_hist": {
+          "1": 455
+        },
+        "measure_not_obs_value": 0,
+        "arrays": 0,
+        "array_kinds": {},
+        "msd_link": 0,
+        "valuelist": 0,
+        "partial_measure_relationship": 0,
+        "no_time": 19,
+        "groups": 0,
+        "dataset_attributes": 45,
+        "dimensions_median_max": [
+          8,
+          30
+        ],
+        "attributes_median_max": [
+          4,
+          45
+        ],
+        "measure_ids_top": {
+          "OBS_VALUE": 455
+        }
+      }
+    },
+    "ABS": {
+      "source": "https://data.api.abs.gov.au/rest/v2/structure/datastructure/*/*/~",
+      "seconds": 0.9,
+      "summary": {
+        "dsds": 1230,
+        "semver": 1223,
+        "sdmx30_only_any": 0,
+        "several_measures": 0,
+        "measure_count_hist": {
+          "1": 1230
+        },
+        "measure_not_obs_value": 0,
+        "arrays": 0,
+        "array_kinds": {},
+        "msd_link": 0,
+        "valuelist": 0,
+        "partial_measure_relationship": 0,
+        "no_time": 0,
+        "groups": 0,
+        "dataset_attributes": 427,
+        "dimensions_median_max": [
+          7,
+          10
+        ],
+        "attributes_median_max": [
+          0,
+          5
+        ],
+        "measure_ids_top": {
+          "OBS_VALUE": 1230
+        }
+      }
+    },
+    "IMF": {
+      "source": "https://api.imf.org/external/sdmx/3.0/structure/datastructure/*/*/~",
+      "seconds": 0.8,
+      "summary": {
+        "dsds": 250,
+        "semver": 236,
+        "sdmx30_only_any": 182,
+        "several_measures": 14,
+        "measure_count_hist": {
+          "1": 236,
+          "2": 4,
+          "4": 1,
+          "7": 1,
+          "8": 8
+        },
+        "measure_not_obs_value": 37,
+        "arrays": 0,
+        "array_kinds": {},
+        "msd_link": 173,
+        "valuelist": 0,
+        "partial_measure_relationship": 0,
+        "no_time": 4,
+        "groups": 166,
+        "dataset_attributes": 0,
+        "dimensions_median_max": [
+          5,
+          19
+        ],
+        "attributes_median_max": [
+          9,
+          63
+        ],
+        "measure_ids_top": {
+          "OBS_VALUE": 199,
+          "ANSWER_DATA": 12,
+          "SURVEY_STATUS": 12,
+          "SUBJECT_STATUS": 12,
+          "ADHERENCE": 9,
+          "ANSWER_KEY": 9,
+          "FULLY_COUNT": 9,
+          "FULLY_PERCENT": 9
+        }
+      }
+    },
+    "BIS": {
+      "source": "https://stats.bis.org/api/v2/structure/datastructure/BIS/*/~",
+      "seconds": 0.5,
+      "summary": {
+        "dsds": 27,
+        "semver": 0,
+        "sdmx30_only_any": 0,
+        "several_measures": 0,
+        "measure_count_hist": {
+          "1": 27
+        },
+        "measure_not_obs_value": 0,
+        "arrays": 0,
+        "array_kinds": {},
+        "msd_link": 0,
+        "valuelist": 0,
+        "partial_measure_relationship": 0,
+        "no_time": 0,
+        "groups": 12,
+        "dataset_attributes": 13,
+        "dimensions_median_max": [
+          8,
+          19
+        ],
+        "attributes_median_max": [
+          10,
+          28
+        ],
+        "measure_ids_top": {
+          "OBS_VALUE": 27
+        }
+      }
+    },
+    "Eurostat": {
+      "source": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/3.0/structure/datastructure/ESTAT/{id}/+",
+      "seconds": 502.0,
+      "listed_2_1": 8665,
+      "failed": {},
+      "summary": {
+        "dsds": 8665,
+        "semver": 0,
+        "sdmx30_only_any": 0,
+        "several_measures": 0,
+        "measure_count_hist": {
+          "1": 8665
+        },
+        "measure_not_obs_value": 0,
+        "arrays": 0,
+        "array_kinds": {},
+        "msd_link": 0,
+        "valuelist": 0,
+        "partial_measure_relationship": 0,
+        "no_time": 0,
+        "groups": 0,
+        "dataset_attributes": 0,
+        "dimensions_median_max": [
+          7,
+          11
+        ],
+        "attributes_median_max": [
+          2,
+          3
+        ],
+        "measure_ids_top": {
+          "OBS_VALUE": 8665
+        }
+      }
+    }
+  },
+  "no_v3": {
+    "ECB": "no 3.0 structure path (404)",
+    "ILO": "3.0 media type not acceptable (406)",
+    "UNICEF": "no 3.0 structure path (404)",
+    "Bundesbank": "no 3.0 structure path (404)"
+  },
+  "several_measure_dsds": [
+    {
+      "id": "IMF.STA.DS:DSD_DQAF_SNA_SURVEY_FINAL(12.0.0)",
+      "measures": [
+        "ADHERENCE",
+        "ANSWER_KEY",
+        "FULLY_COUNT",
+        "FULLY_PERCENT",
+        "REC_COUNT",
+        "REC_PERCENT",
+        "SCORE",
+        "STANDARD_SCORE"
+      ]
+    },
+    {
+      "id": "IMF.STA:DSD_WPGTA_NIPO(6.0.0)",
+      "measures": [
+        "SIZE_OF_SUBSIDY",
+        "TRADE_COVERED"
+      ]
+    },
+    {
+      "id": "IMF.STA:DSD_NIPO_NEW(1.0.0)",
+      "measures": [
+        "SIZE_SUBSIDY",
+        "TRADE_COVERED"
+      ]
+    },
+    {
+      "id": "IMF.STA:DSD_DQAF_BOP_IIP_SURVEY(1.0.0)",
+      "measures": [
+        "ADHERENCE",
+        "ANSWER_KEY",
+        "FULLY_COUNT",
+        "FULLY_PERCENT",
+        "REC_COUNT",
+        "REC_PERCENT",
+        "SCORE",
+        "STANDARD_SCORE"
+      ]
+    },
+    {
+      "id": "IMF.STA.DS:DSD_DQAF_PSDS_SURVEY(3.0.0)",
+      "measures": [
+        "ADHERENCE",
+        "ANSWER_KEY",
+        "FULLY_COUNT",
+        "FULLY_PERCENT",
+        "REC_COUNT",
+        "REC_PERCENT",
+        "SCORE",
+        "STANDARD_SCORE"
+      ]
+    },
+    {
+      "id": "IMF.STA.DS:DSD_DQAF_BOP_IIP_SURVEY(12.0.0)",
+      "measures": [
+        "ADHERENCE",
+        "ANSWER_KEY",
+        "FULLY_COUNT",
+        "FULLY_PERCENT",
+        "REC_COUNT",
+        "REC_PERCENT",
+        "SCORE",
+        "STANDARD_SCORE"
+      ]
+    },
+    {
+      "id": "IMF.STA:DSD_FSI_TS_METADATA_TABLE_3(2.0.0)",
+      "measures": [
+        "COMMENTS",
+        "RESPONSE"
+      ]
+    },
+    {
+      "id": "IMF.STA:DSD_DQAF_SNA_SURVEY_FINAL(1.0.0)",
+      "measures": [
+        "ADHERENCE",
+        "ANSWER_KEY",
+        "FULLY_COUNT",
+        "FULLY_PERCENT",
+        "REC_COUNT",
+        "REC_PERCENT",
+        "SCORE",
+        "STANDARD_SCORE"
+      ]
+    },
+    {
+      "id": "IMF.STA:DSD_NIPO(25.0.0)",
+      "measures": [
+        "SIZE_SUBSIDY",
+        "TRADE_COVERED"
+      ]
+    },
+    {
+      "id": "IMF.STA.DS:DSD_DQAF_BOP_IIP_SURVEY_NEW(2.0.0)",
+      "measures": [
+        "ADHERENCE",
+        "ANSWER_KEY",
+        "FULLY_COUNT",
+        "FULLY_PERCENT",
+        "REC_COUNT",
+        "REC_PERCENT",
+        "SCORE"
+      ]
+    },
+    {
+      "id": "IMF.STA.DS:DSD_DQAF_GFS_SURVEY(4.0.0)",
+      "measures": [
+        "ADHERENCE",
+        "ANSWER_KEY",
+        "FULLY_COUNT",
+        "FULLY_PERCENT",
+        "REC_COUNT",
+        "REC_PERCENT",
+        "SCORE",
+        "STANDARD_SCORE"
+      ]
+    },
+    {
+      "id": "IMF.STA:FSI_METADATA_TABLE_2(1.0.0)",
+      "measures": [
+        "ACCOUNTING_STANDARDS",
+        "CONSOLIDATION_BASIS",
+        "DEFINITION",
+        "INTRAGROUP_ADJUSTMENTS"
+      ]
+    },
+    {
+      "id": "IMF.STA.DS:DSD_DQAF_CPI_SURVEY(5.0.0)",
+      "measures": [
+        "ADHERENCE",
+        "ANSWER_KEY",
+        "FULLY_COUNT",
+        "FULLY_PERCENT",
+        "REC_COUNT",
+        "REC_PERCENT",
+        "SCORE",
+        "STANDARD_SCORE"
+      ]
+    },
+    {
+      "id": "IMF.STA.DS:DSD_DQAF_MFS_SURVEY(5.0.0)",
+      "measures": [
+        "ADHERENCE",
+        "ANSWER_KEY",
+        "FULLY_COUNT",
+        "FULLY_PERCENT",
+        "REC_COUNT",
+        "REC_PERCENT",
+        "SCORE",
+        "STANDARD_SCORE"
+      ]
+    }
+  ]
+}

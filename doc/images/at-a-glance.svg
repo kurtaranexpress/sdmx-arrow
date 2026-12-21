@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 382" width="820" height="382" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" role="img" aria-label="2 million observations: Arrow against SDMX-JSON with gzip">
+<rect width="820" height="382" rx="12" fill="#ffffff" stroke="#e8e9ec"/>
+<text x="24.0" y="34.0" font-size="17" fill="#191919" text-anchor="start" font-weight="650">2 million observations from NSIWS: Arrow against SDMX-JSON 1.0 + gzip</text>
+<text x="24.0" y="56.0" font-size="12.5" fill="#5f6368" text-anchor="start" font-weight="400">Synthetic dataflow, 2-vCPU runner, median of 3 runs; shorter is better</text>
+<text x="136.0" y="98.0" font-size="13.5" fill="#191919" text-anchor="end" font-weight="600">Ready for use</text>
+<rect x="150" y="78" width="550.0" height="15" rx="3" fill="#b9bcc2"/>
+<text x="708.0" y="90.0" font-size="12.5" fill="#5f6368" text-anchor="start" font-weight="400">15.4 s</text>
+<rect x="150" y="95" width="352.4" height="15" rx="3" fill="#257de0"/>
+<text x="510.4" y="107.0" font-size="12.5" fill="#257de0" text-anchor="start" font-weight="650">9.9 s</text>
+<text x="136.0" y="162.0" font-size="13.5" fill="#191919" text-anchor="end" font-weight="600">Server CPU</text>
+<rect x="150" y="142" width="550.0" height="15" rx="3" fill="#b9bcc2"/>
+<text x="708.0" y="154.0" font-size="12.5" fill="#5f6368" text-anchor="start" font-weight="400">16.7 s</text>
+<rect x="150" y="159" width="315.1" height="15" rx="3" fill="#257de0"/>
+<text x="473.1" y="171.0" font-size="12.5" fill="#257de0" text-anchor="start" font-weight="650">9.6 s</text>
+<text x="136.0" y="226.0" font-size="13.5" fill="#191919" text-anchor="end" font-weight="600">Bytes sent</text>
+<rect x="150" y="206" width="550.0" height="15" rx="3" fill="#b9bcc2"/>
+<text x="708.0" y="218.0" font-size="12.5" fill="#5f6368" text-anchor="start" font-weight="400">15.9 MB</text>
+<rect x="150" y="223" width="400.1" height="15" rx="3" fill="#257de0"/>
+<text x="558.1" y="235.0" font-size="12.5" fill="#257de0" text-anchor="start" font-weight="650">11.5 MB</text>
+<text x="136.0" y="290.0" font-size="13.5" fill="#191919" text-anchor="end" font-weight="600">Client decode</text>
+<rect x="150" y="270" width="550.0" height="15" rx="3" fill="#b9bcc2"/>
+<text x="708.0" y="282.0" font-size="12.5" fill="#5f6368" text-anchor="start" font-weight="400">1.7 s</text>
+<rect x="150" y="287" width="26.8" height="15" rx="3" fill="#257de0"/>
+<text x="184.8" y="299.0" font-size="12.5" fill="#257de0" text-anchor="start" font-weight="650">0.08 s</text>
+<rect x="150" y="350" width="12" height="12" rx="2" fill="#b9bcc2"/><text x="168.0" y="360.0" font-size="12.5" fill="#5f6368" text-anchor="start" font-weight="400">SDMX-JSON 1.0 + gzip</text>
+<rect x="340" y="350" width="12" height="12" rx="2" fill="#257de0"/><text x="358.0" y="360.0" font-size="12.5" fill="#5f6368" text-anchor="start" font-weight="400">Arrow, dictionary + Zstd</text>
+</svg>

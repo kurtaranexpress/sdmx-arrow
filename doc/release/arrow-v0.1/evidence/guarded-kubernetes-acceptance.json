@@ -1,0 +1,41 @@
+{
+  "scope": "Actual locally loaded private NSIWS/Arrow images; synthetic SQL sidecar; Service port-forward (not ingress)",
+  "source_commit": "0c1089dc7ddc88f8801ee446885e5c37c98af0d0",
+  "run_id": "50621653213",
+  "overlay_sha256": "2f3a660144bc5f25342d4003e9b1f61a4860d5a764f82b2365f469371c6603aa",
+  "runtime_base": "mcr.microsoft.com/dotnet/aspnet@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4",
+  "sql_image": "mcr.microsoft.com/mssql/server@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff",
+  "deployments": [
+    {
+      "pod_uid": "50a26251-4fd5-44f5-bbf7-0e02ff07539f",
+      "image": "docker.io/library/nsiws-arrow-local-stock:50621653213",
+      "image_id": "docker.io/library/import-2026-12-20@sha256:c625973e9a73067ce41088bc86c164adafbda9eeb041c672a14c132978d3b241",
+      "ready": true
+    },
+    {
+      "pod_uid": "3c975161-98a0-4c7e-9ba3-6f2bec239598",
+      "image": "docker.io/library/nsiws-arrow-local-candidate:50621653213",
+      "image_id": "docker.io/library/import-2026-12-20@sha256:d8004ecc12e12f4a120bfd60dd60f826eaf0eaad42b3a2d398fed7eb6b5f684a",
+      "ready": true
+    },
+    {
+      "pod_uid": "20a6f308-c412-47ef-8929-923f74d1ad8d",
+      "image": "docker.io/library/nsiws-arrow-local-stock:50621653213",
+      "image_id": "docker.io/library/import-2026-12-20@sha256:c625973e9a73067ce41088bc86c164adafbda9eeb041c672a14c132978d3b241",
+      "ready": true
+    }
+  ],
+  "stream": {
+    "scope": "Kubernetes Service port-forward, actual incremental IPC (not ingress)",
+    "verified": true,
+    "rows": 50000,
+    "batches": 2,
+    "wire_bytes": 431008,
+    "body_sha256": "d53c35129b1820dfa8ee7245e82f8ea29e97433ad5609e1b7be027d2bb904488",
+    "explicit_eos": true,
+    "complete_http": true,
+    "first_decoded_batch_ms": 1479.4201690000364,
+    "complete_verified_ms": 2170.61878800007
+  },
+  "stock_image_restored": true
+}

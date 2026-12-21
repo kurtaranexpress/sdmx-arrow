@@ -1,0 +1,676 @@
+{
+  "_note": "Every figure comes from a verified CI run listed under runs. Synthetic data only.",
+  "observations": 2000000,
+  "server": {
+    "run": "lab run 50673935036 (re-acceptance on the release code, release matrix, median of 3)",
+    "sizes": [
+      "4",
+      "50k",
+      "250k",
+      "1M",
+      "2M"
+    ],
+    "json_gzip_ready_ms": [
+      63,
+      2327,
+      3712,
+      7895,
+      15399
+    ],
+    "arrow_ready_ms": [
+      73,
+      2259,
+      3398,
+      6328,
+      9866
+    ],
+    "cpu_ms_2m": {
+      "json_gzip": 16720,
+      "arrow": 9580
+    },
+    "client_decode_ms_2m": {
+      "json_gzip": 1735.2,
+      "arrow": 84.6
+    },
+    "matrix": [
+      {
+        "observations": 4,
+        "profile": "Decimal",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 3928,
+        "first_byte_ms": 36,
+        "ready_ms": 37,
+        "server_cpu_ms": 50,
+        "client_ms": 0.6,
+        "rss_mb": 246
+      },
+      {
+        "observations": 4,
+        "profile": "DictionaryZstd",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 6640,
+        "first_byte_ms": 71,
+        "ready_ms": 73,
+        "server_cpu_ms": 80,
+        "client_ms": 1.4,
+        "rss_mb": 246
+      },
+      {
+        "observations": 4,
+        "profile": "SDMX-JSON 1.0",
+        "encoding": "gzip",
+        "runs": 3,
+        "bytes": 1532,
+        "first_byte_ms": 63,
+        "ready_ms": 63,
+        "server_cpu_ms": 70,
+        "client_ms": 0.3,
+        "rss_mb": 246
+      },
+      {
+        "observations": 4,
+        "profile": "SDMX-JSON 1.0",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 3889,
+        "first_byte_ms": 71,
+        "ready_ms": 72,
+        "server_cpu_ms": 70,
+        "client_ms": 0.2,
+        "rss_mb": 246
+      },
+      {
+        "observations": 50000,
+        "profile": "Decimal",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 4904360,
+        "first_byte_ms": 50,
+        "ready_ms": 2205,
+        "server_cpu_ms": 520,
+        "client_ms": 1.6,
+        "rss_mb": 251
+      },
+      {
+        "observations": 50000,
+        "profile": "DictionaryZstd",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 377336,
+        "first_byte_ms": 80,
+        "ready_ms": 2259,
+        "server_cpu_ms": 530,
+        "client_ms": 4.2,
+        "rss_mb": 259
+      },
+      {
+        "observations": 50000,
+        "profile": "SDMX-JSON 1.0",
+        "encoding": "gzip",
+        "runs": 3,
+        "bytes": 376232,
+        "first_byte_ms": 96,
+        "ready_ms": 2327,
+        "server_cpu_ms": 590,
+        "client_ms": 49.1,
+        "rss_mb": 253
+      },
+      {
+        "observations": 50000,
+        "profile": "SDMX-JSON 1.0",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 2101650,
+        "first_byte_ms": 77,
+        "ready_ms": 2338,
+        "server_cpu_ms": 720,
+        "client_ms": 45.9,
+        "rss_mb": 262
+      },
+      {
+        "observations": 250000,
+        "profile": "Decimal",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 24511752,
+        "first_byte_ms": 39,
+        "ready_ms": 3273,
+        "server_cpu_ms": 1880,
+        "client_ms": 3.5,
+        "rss_mb": 274
+      },
+      {
+        "observations": 250000,
+        "profile": "DictionaryZstd",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 1516656,
+        "first_byte_ms": 72,
+        "ready_ms": 3398,
+        "server_cpu_ms": 1860,
+        "client_ms": 12.3,
+        "rss_mb": 256
+      },
+      {
+        "observations": 250000,
+        "profile": "SDMX-JSON 1.0",
+        "encoding": "gzip",
+        "runs": 3,
+        "bytes": 2063291,
+        "first_byte_ms": 65,
+        "ready_ms": 3712,
+        "server_cpu_ms": 2220,
+        "client_ms": 227.9,
+        "rss_mb": 252
+      },
+      {
+        "observations": 250000,
+        "profile": "SDMX-JSON 1.0",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 7717663,
+        "first_byte_ms": 64,
+        "ready_ms": 3622,
+        "server_cpu_ms": 2130,
+        "client_ms": 205.8,
+        "rss_mb": 260
+      },
+      {
+        "observations": 1000000,
+        "profile": "Decimal",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 98039736,
+        "first_byte_ms": 41,
+        "ready_ms": 6120,
+        "server_cpu_ms": 5910,
+        "client_ms": 11.9,
+        "rss_mb": 277
+      },
+      {
+        "observations": 1000000,
+        "profile": "DictionaryZstd",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 5808192,
+        "first_byte_ms": 75,
+        "ready_ms": 6328,
+        "server_cpu_ms": 6010,
+        "client_ms": 45.2,
+        "rss_mb": 271
+      },
+      {
+        "observations": 1000000,
+        "profile": "SDMX-JSON 1.0",
+        "encoding": "gzip",
+        "runs": 3,
+        "bytes": 8410044,
+        "first_byte_ms": 69,
+        "ready_ms": 7895,
+        "server_cpu_ms": 7330,
+        "client_ms": 874.7,
+        "rss_mb": 259
+      },
+      {
+        "observations": 1000000,
+        "profile": "SDMX-JSON 1.0",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 28965220,
+        "first_byte_ms": 73,
+        "ready_ms": 7793,
+        "server_cpu_ms": 7070,
+        "client_ms": 801.5,
+        "rss_mb": 264
+      },
+      {
+        "observations": 2000000,
+        "profile": "Decimal",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 196078184,
+        "first_byte_ms": 44,
+        "ready_ms": 10093,
+        "server_cpu_ms": 10070,
+        "client_ms": 22.7,
+        "rss_mb": 277
+      },
+      {
+        "observations": 2000000,
+        "profile": "DictionaryZstd",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 11534656,
+        "first_byte_ms": 62,
+        "ready_ms": 9866,
+        "server_cpu_ms": 9580,
+        "client_ms": 84.6,
+        "rss_mb": 266
+      },
+      {
+        "observations": 2000000,
+        "profile": "SDMX-JSON 1.0",
+        "encoding": "gzip",
+        "runs": 3,
+        "bytes": 15856740,
+        "first_byte_ms": 74,
+        "ready_ms": 15399,
+        "server_cpu_ms": 16720,
+        "client_ms": 1735.2,
+        "rss_mb": 260
+      },
+      {
+        "observations": 2000000,
+        "profile": "SDMX-JSON 1.0",
+        "encoding": "identity",
+        "runs": 3,
+        "bytes": 58295288,
+        "first_byte_ms": 63,
+        "ready_ms": 15150,
+        "server_cpu_ms": 17110,
+        "client_ms": 1873.0,
+        "rss_mb": 263
+      }
+    ],
+    "matrix_note": "60 verified responses, 39,600,048 observations; sampled peak server RSS. Buffered client, no network-preview timing. Synthetic warm run, three repetitions per point.",
+    "previous_run": "50620463806 (release candidate): 1.59x sooner, -43% CPU, same bytes",
+    "overlay_sha256": "b111f9a7d2fe7385d252c230f62f04acd1f6675c12bfc124fa7434fcb6c21693"
+  },
+  "bytes_2m": [
+    [
+      "SDMX-JSON 2.0",
+      217115144
+    ],
+    [
+      "SDMX-CSV",
+      177492221
+    ],
+    [
+      "SDMX-ML 2.1",
+      175534988
+    ],
+    [
+      "SDMX-JSON 1.0",
+      58295288
+    ],
+    [
+      "SDMX-JSON 1.0 + gzip",
+      15856740
+    ],
+    [
+      "Arrow (dictionary + Zstd)",
+      11534664
+    ]
+  ],
+  "analyst_python_2m_s": {
+    "run": "lab run 50603511725 (median of 2); sdmx1 range from 50598833371 and 50600226467",
+    "rows": [
+      [
+        "sdmx1, SDMX-ML",
+        113.0,
+        false,
+        "float",
+        "113\u2013192 s"
+      ],
+      [
+        "pysdmx, SDMX-ML",
+        11.6,
+        false,
+        "float"
+      ],
+      [
+        "pandas, SDMX-CSV",
+        2.6,
+        false,
+        "float"
+      ],
+      [
+        "polars, SDMX-CSV",
+        0.56,
+        false,
+        "float"
+      ],
+      [
+        "pyarrow, Arrow",
+        0.155,
+        true,
+        "exact"
+      ],
+      [
+        "DuckDB, Arrow",
+        0.113,
+        true,
+        "exact"
+      ]
+    ]
+  },
+  "analyst_table": [
+    [
+      "Python",
+      "DuckDB",
+      "Arrow",
+      "0.11 s",
+      "250 MB",
+      "exact decimal"
+    ],
+    [
+      "Python",
+      "pyarrow",
+      "Arrow",
+      "0.16 s",
+      "276 MB",
+      "exact decimal"
+    ],
+    [
+      "Python",
+      "pandas (ArrowDtype)",
+      "Arrow",
+      "0.18 s",
+      "334 MB",
+      "exact decimal"
+    ],
+    [
+      "Python",
+      "polars",
+      "Arrow",
+      "0.18 s",
+      "377 MB",
+      "exact decimal"
+    ],
+    [
+      "Python",
+      "polars",
+      "SDMX-CSV",
+      "0.56 s",
+      "758 MB",
+      "float"
+    ],
+    [
+      "Python",
+      "pandas",
+      "SDMX-CSV",
+      "2.6 s",
+      "686 MB",
+      "float"
+    ],
+    [
+      "Python",
+      "pysdmx 1.24",
+      "SDMX-CSV",
+      "4.5 s",
+      "650 MB",
+      "float"
+    ],
+    [
+      "Python",
+      "pysdmx 1.24",
+      "SDMX-ML",
+      "11.6 s",
+      "475 MB",
+      "float"
+    ],
+    [
+      "Python",
+      "sdmx1 2.28",
+      "SDMX-ML",
+      "113\u2013192 s",
+      "4.5 GB",
+      "float"
+    ],
+    [
+      "R",
+      "arrow + dplyr",
+      "Arrow",
+      "0.26 s",
+      "343 MB",
+      "double"
+    ],
+    [
+      "R",
+      "data.table",
+      "SDMX-CSV",
+      "1.07 s",
+      "481 MB",
+      "double"
+    ],
+    [
+      "R",
+      "readr",
+      "SDMX-CSV",
+      "2.9 s",
+      "725 MB",
+      "double"
+    ],
+    [
+      "R",
+      "rsdmx",
+      "SDMX-ML",
+      "> 900 s, stopped",
+      "\u2014",
+      "\u2014"
+    ]
+  ],
+  "receiver_2m_s": {
+    "run": "lab run 50610428415 (median of 3)",
+    "formats": [
+      "SDMX-ML",
+      "SDMX-CSV",
+      "Arrow"
+    ],
+    "PostgreSQL 17": [
+      7.66,
+      4.99,
+      3.35
+    ],
+    "DuckDB 2.0": [
+      10.64,
+      2.77,
+      2.17
+    ]
+  },
+  "analyst_250k": [
+    [
+      "sdmx1, SDMX-ML",
+      "25.3 s",
+      "720 MB"
+    ],
+    [
+      "pandas, SDMX-CSV",
+      "0.53 s",
+      "208 MB"
+    ],
+    [
+      "polars, SDMX-CSV",
+      "0.088 s",
+      "154 MB"
+    ],
+    [
+      "pyarrow, Arrow",
+      "0.029 s",
+      "148 MB"
+    ],
+    [
+      "DuckDB, Arrow",
+      "0.024 s",
+      "142 MB"
+    ],
+    [
+      "R rsdmx, SDMX-ML",
+      "100 s",
+      "579 MB"
+    ],
+    [
+      "R data.table, SDMX-CSV",
+      "0.10 s",
+      "\u2014"
+    ],
+    [
+      "R arrow, Arrow",
+      "0.16 s",
+      "\u2014"
+    ]
+  ],
+  "receiver_250k_s": {
+    "PostgreSQL 17": [
+      0.99,
+      0.56,
+      0.61
+    ],
+    "DuckDB 2.0": [
+      1.28,
+      0.43,
+      0.37
+    ]
+  },
+  "receiver_memory_2m_mb": {
+    "PostgreSQL 17": [
+      43,
+      40,
+      110
+    ],
+    "DuckDB 2.0": [
+      1197,
+      459,
+      357
+    ]
+  },
+  "wide_dictionary": {
+    "run": "lab run 50673935036 (lab benchmark) and 50672292750 (live service)",
+    "codes": 5000,
+    "rows": 400000,
+    "v1_bytes": 2241704,
+    "v2_bytes": 1184848,
+    "live_codes": 140,
+    "live_rows": 250000,
+    "live_v1_bytes": 2078000,
+    "live_wide_bytes": 1428248,
+    "max_codes": 1048576
+  },
+  "bulk_parquet": {
+    "run": "lab run 50607458268",
+    "link": "30 ms RTT, 100 Mbit/s (emulated)",
+    "files_bytes": {
+      "SDMX-CSV gzip": 11141419,
+      "Parquet, unsorted defaults": 24882382,
+      "Parquet, sorted": 8460446,
+      "Parquet, sorted, DECIMAL(18,10)": 5680481
+    },
+    "one_area": {
+      "csv_gz": [
+        11.14,
+        1.82
+      ],
+      "parquet": [
+        1.1,
+        0.39
+      ]
+    },
+    "one_series": {
+      "csv_gz": [
+        11.14,
+        1.85
+      ],
+      "parquet": [
+        1.1,
+        0.39
+      ]
+    },
+    "cross_section": {
+      "csv_gz": [
+        11.14,
+        1.83
+      ],
+      "parquet": [
+        5.81,
+        0.95
+      ]
+    }
+  },
+  "bytes_2m_note": "JSON 1.0 and Arrow: guarded scale run; other format sizes from earlier separate synthetic client experiments.",
+  "guard_acceptance": {
+    "run": "50676162477",
+    "iis_run": "50673876225",
+    "modes": [
+      "rule-authorization",
+      "policy-module",
+      "public-data-confirmation-required"
+    ],
+    "formats_per_mode": 5,
+    "status": 406,
+    "standard_formats_unchanged": true,
+    "kubernetes_first_batch_ms": 818.076,
+    "kubernetes_complete_ms": 1231.904,
+    "kubernetes_rows": 50000,
+    "kubernetes_scope": "local kind Service port-forward, not ingress"
+  },
+  "browser": {
+    "stream": {
+      "run": "lab run 50376314715 (browser scale, six cyclic samples per format)",
+      "note": "Static loopback, fresh Chromium per sample, Web Worker; indexed SDMX-JSON 1.0 fixture of 2,000,000 observations; memory is sampled process-tree RSS increase",
+      "rows": [
+        [
+          "SDMX-JSON 1.0 + gzip",
+          7.32,
+          599,
+          606,
+          282
+        ],
+        [
+          "Arrow, decimal, dictionary + Zstd",
+          11.52,
+          61,
+          511,
+          69
+        ]
+      ]
+    },
+    "viewer": {
+      "run": "lab run 50465853856 (research data viewer, 45 trials, 3 per case)",
+      "note": "Static loopback server with optional pacing; fresh Chromium per trial; resident cube in a Web Worker, one data request; research Arrow stream with up to 16-bit dictionaries; memory is whole-browser PSS increase",
+      "rows": [
+        [
+          "2M dense",
+          "Arrow",
+          12.25,
+          1026,
+          10948,
+          121
+        ],
+        [
+          "2M dense",
+          "JSON-stat (gzip)",
+          10.94,
+          1546,
+          10298,
+          213
+        ],
+        [
+          "200k sparse",
+          "Arrow",
+          1.12,
+          348,
+          1327,
+          48
+        ],
+        [
+          "200k sparse",
+          "JSON-stat sparse (gzip)",
+          1.73,
+          363,
+          1798,
+          77
+        ],
+        [
+          "200k sparse",
+          "JSON-stat dense (gzip)",
+          1.51,
+          381,
+          1647,
+          115
+        ]
+      ]
+    }
+  }
+}

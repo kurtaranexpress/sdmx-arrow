@@ -1,0 +1,117 @@
+{
+  "arrow_license_package_member_sha256": "f49cc7be44c8d4b6efffed6ac00026f2ff2146310f040350b50be30ed3f9c570",
+  "build_provenance_archive": "rich-provenance.zip",
+  "build_provenance_run_id": 50533623538,
+  "license_decision_date": "2026-12-20",
+  "notices": {
+    "Apache-Arrow-LICENSE.txt": {
+      "license": "Apache-2.0",
+      "sha256": "f49cc7be44c8d4b6efffed6ac00026f2ff2146310f040350b50be30ed3f9c570",
+      "source": "https://github.com/apache/arrow-dotnet/blob/79e3844aca811abb3f9c463c0c27d407723e13be/LICENSE.txt",
+      "source_blob_sha1": "33ba3b3c5101a5a4e1e998f8d01e44a5e86ba997",
+      "source_excerpt": false
+    },
+    "Apache-Arrow-NOTICE.txt": {
+      "license": "Apache-2.0 notice",
+      "sha256": "8a85856f9defa8786aa8b8c923f95d772c544241fcfccfe73717e8e9bc25ddee",
+      "source": "https://github.com/apache/arrow-dotnet/blob/79e3844aca811abb3f9c463c0c27d407723e13be/NOTICE.txt",
+      "source_blob_sha1": "73032e3b8982ff31d1bf98cd91af76a0b98df304",
+      "source_excerpt": false
+    },
+    "EUPL-1.1.txt": {
+      "license": "EUPL-1.1",
+      "sha256": "1480d19681cfc637b0e83b9b52fe9fc91bdf571d83e7d4ee141c2860b1b15b37",
+      "source": "https://github.com/spdx/license-list-data/blob/v3.27.0/text/EUPL-1.1.txt",
+      "source_blob_sha1": "3e0d612be3e649c4acaee2779f314a5de282788e",
+      "source_excerpt": false
+    },
+    "K4os-Compression-LZ4-MIT.txt": {
+      "license": "MIT",
+      "sha256": "ef5a021fc2ae3658f4ad8d2526c87fb2cf394285f47abfb784cf73a27ffd9522",
+      "source": "https://github.com/MiloszKrajewski/K4os.Compression.LZ4/blob/f5a25b7d72e2e41550fe20662597169ff11c3b60/LICENSE",
+      "source_blob_sha1": "f691b2ae5cac0811207960864f6dba12bbafc6e3",
+      "source_excerpt": false
+    },
+    "K4os-Hash-xxHash-MIT.txt": {
+      "license": "MIT",
+      "sha256": "ef5a021fc2ae3658f4ad8d2526c87fb2cf394285f47abfb784cf73a27ffd9522",
+      "source": "https://github.com/MiloszKrajewski/K4os.Hash.xxHash/blob/c36ef54edbd778c082cab04df7e42cb72a22d887/LICENSE",
+      "source_blob_sha1": "f691b2ae5cac0811207960864f6dba12bbafc6e3",
+      "source_excerpt": false
+    },
+    "LZ4-BSD-2-Clause.txt": {
+      "license": "BSD-2-Clause",
+      "sha256": "d15d99c8dc6b0ec22174c0e563a95bc40f9363ca7f9d9d793bb5c5a8e8d0af71",
+      "source": "https://github.com/MiloszKrajewski/K4os.Compression.LZ4/blob/f5a25b7d72e2e41550fe20662597169ff11c3b60/orig/lib/LICENSE",
+      "source_blob_sha1": "74c2cdd7d50b45d23550cd0186e0994e7412a7a7",
+      "source_excerpt": false
+    },
+    "Zstandard-BSD-3-Clause.txt": {
+      "license": "BSD-3-Clause",
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "source": "https://github.com/meta/zstd/blob/v1.5.7/LICENSE",
+      "source_blob_sha1": "75800288cc243f164b9d130f125e2ffae28f8e39",
+      "source_excerpt": false
+    },
+    "ZstdSharp-MIT.txt": {
+      "license": "MIT",
+      "sha256": "9a6a7216e532c4ee4f78881d31fb641c27148eb01b2d0e8e3235ffe9a70a662c",
+      "source": "https://github.com/oleg-st/ZstdSharp/blob/2cd0c019693bc786a5fe5c3be94e107b24e7267e/LICENSE",
+      "source_blob_sha1": "234d7ce9965bee988350e903ea1d7a6bdde67b21",
+      "source_excerpt": false
+    },
+    "xxHash-original-header.txt": {
+      "license": "BSD-2-Clause",
+      "sha256": "07ab483e553e0d2e5e03480127bce6d80db2d94a8411171785c875affc5cdfa9",
+      "source": "https://github.com/MiloszKrajewski/K4os.Hash.xxHash/blob/c36ef54edbd778c082cab04df7e42cb72a22d887/orig/xxhash.h#L1-L34",
+      "source_blob_sha1": "131366338433435437612f7d606828da322e01f4",
+      "source_excerpt": true
+    }
+  },
+  "package_notices": {
+    "Apache.Arrow.Compression/23.0.0": [
+      "Apache-Arrow-LICENSE.txt",
+      "Apache-Arrow-NOTICE.txt"
+    ],
+    "Apache.Arrow.Scalars/23.0.0": [
+      "Apache-Arrow-LICENSE.txt",
+      "Apache-Arrow-NOTICE.txt"
+    ],
+    "Apache.Arrow/23.0.0": [
+      "Apache-Arrow-LICENSE.txt",
+      "Apache-Arrow-NOTICE.txt"
+    ],
+    "K4os.Compression.LZ4.Streams/1.3.8": [
+      "K4os-Compression-LZ4-MIT.txt",
+      "LZ4-BSD-2-Clause.txt"
+    ],
+    "K4os.Compression.LZ4/1.3.8": [
+      "K4os-Compression-LZ4-MIT.txt",
+      "LZ4-BSD-2-Clause.txt"
+    ],
+    "K4os.Hash.xxHash/1.0.8": [
+      "K4os-Hash-xxHash-MIT.txt",
+      "xxHash-original-header.txt"
+    ],
+    "ZstdSharp.Port/0.8.8": [
+      "ZstdSharp-MIT.txt",
+      "Zstandard-BSD-3-Clause.txt"
+    ]
+  },
+  "project_license": "EUPL-1.1",
+  "project_notice": "EUPL-1.1.txt",
+  "scope": "Exact experimental overlay-only licensing preparation; not a legal clearance or release",
+  "verified_overlay": {
+    "artifact_id": 17327409896,
+    "inner_sha256": "a1655bb18c420b3645df01d5b1dde09be6d2d789744342d330dda484d23804fa",
+    "negative_checks": [
+      "changed notice refused",
+      "missing notice refused",
+      "changed package closure refused"
+    ],
+    "notice_inventory_verifier": "passed",
+    "outer_sha256": "68ff9dd02ce5a7f731f514268626c3618bf371ea56b22dc571aa384d988a4e7f",
+    "package_member_provenance_matches_inner_sha256": true,
+    "run_id": 50533623538
+  }
+}

@@ -1,0 +1,65 @@
+name: Arrow standalone source checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - '.github/workflows/source-check.yml'
+      - 'extensions/arrow/**'
+      - 'benchmarks/arrow-extension/test_overlay.py'
+      - 'doc/release/arrow-v0.1/verify_offline.py'
+      - 'doc/release/arrow-v0.1/INSTALL-ROLLBACK.md'
+      - 'doc/spec/**'
+      - 'doc/release/arrow-v0.1/licensing/**'
+      - 'Directory.Packages.props'
+      - 'global.json'
+      - 'LICENSE'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+          dotnet-quality: ga
+      - name: Restore and test independent encoder and host-callback adapter
+        run: |
+          set -euo pipefail
+          for project in extensions/arrow/core/tests/Nsiws.Arrow.Core.Tests.csproj extensions/arrow/tests/Nsiws.Arrow.Tests.csproj; do
+            dotnet restore "$project" --source https://api.nuget.org/v3/index.json
+            dotnet run --project "$project" -c Release --no-restore
+          done
+      - name: Publish private assemblies and build bootstrap
+        run: |
+          set -euo pipefail
+          dotnet publish extensions/arrow/Nsiws.Arrow.csproj -c Release -o "$RUNNER_TEMP/arrow-publish" --source https://api.nuget.org/v3/index.json
+          dotnet build extensions/arrow/bootstrap/Nsiws.Arrow.Bootstrap.csproj -c Release -o "$RUNNER_TEMP/arrow-bootstrap" --source https://api.nuget.org/v3/index.json
+      - name: Offline installer checks
+        run: |
+          python3 benchmarks/arrow-extension/test_overlay.py
+          python3 doc/release/arrow-v0.1/verify_offline.py
+      - name: Assert standalone private DLL dependency closure matches notice catalog
+        run: |
+          python3 - <<'PY'
+          import importlib.util,json,os,hashlib
+          from pathlib import Path
+          spec=importlib.util.spec_from_file_location("overlay", "extensions/arrow/overlay.py")
+          mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+          publish=Path(os.environ["RUNNER_TEMP"])/"arrow-publish"
+          paths,packages=mod.private_assets(json.loads((publish/"Nsiws.Arrow.deps.json").read_text()))
+          catalog=Path("doc/release/arrow-v0.1/licensing")
+          data=json.loads((catalog/"catalog.json").read_text())
+          assert len(paths)==7 and set(packages)==set(data["package_notices"])
+          assert all((publish/name).is_file() for name in paths)
+          for name,notice in data["notices"].items():
+              assert hashlib.sha256((catalog/name).read_bytes()).hexdigest()==notice["sha256"]
+          assert Path("LICENSE").read_bytes()==(catalog/"EUPL-1.1.txt").read_bytes()
+          print("Standalone seven-file private dependency closure and nine notice texts verified")
+          PY

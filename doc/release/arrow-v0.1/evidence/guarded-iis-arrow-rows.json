@@ -1,0 +1,32 @@
+[
+  {
+    "accept": "application/vnd.apache.arrow.stream",
+    "rows": 4,
+    "explicit_eos": true,
+    "body_sha256": "7c67c872a1a7b0c82ab4bf25c945fb8208d7b3af11fb60d65732ae3fd7883934"
+  },
+  {
+    "accept": "application/vnd.apache.arrow.stream;profile=sdmx21-zstd",
+    "rows": 4,
+    "explicit_eos": true,
+    "body_sha256": "b38d4dd3d1a44df2f9b2d31df6ea36a8432e50b0cd641095e2f4c750b17ac1b1"
+  },
+  {
+    "accept": "application/vnd.apache.arrow.stream;profile=sdmx21-dict-zstd",
+    "rows": 4,
+    "explicit_eos": true,
+    "body_sha256": "f8d972dc799f42bf855e1bc95e2a67d2384f36adb416599457542fc51c487d9b"
+  },
+  {
+    "accept": "application/vnd.apache.arrow.stream;profile=sdmx21-text",
+    "rows": 4,
+    "explicit_eos": true,
+    "body_sha256": "a40aa9248f8100048815e78ac7bfee53e3063b5b17bcd320b9a6ffcaa2fd30c1"
+  },
+  {
+    "accept": "application/vnd.apache.arrow.stream;profile=sdmx21-text-dict-zstd",
+    "rows": 4,
+    "explicit_eos": true,
+    "body_sha256": "e79850b188b606f2a4e80f01a1e049c41b536421d170a9206b23195ff9370423"
+  }
+]

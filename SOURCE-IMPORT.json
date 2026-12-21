@@ -1,0 +1,95 @@
+{
+  "integration_snapshot": "f19bcda01c7270e22f9160e4de8d05cb3c76866e",
+  "import_date": "2026-12-20",
+  "scope": "Allowlisted standalone Arrow source and offline test files only; no stock NSIWS or private history. Independent root package pins and workflow are new.",
+  "copied_files": [
+    {
+      "path": "extensions/arrow/ArrowFormat.cs",
+      "sha": "1e008b7e0bfe25849a8f0f0c1fcd8a416a297207"
+    },
+    {
+      "path": "extensions/arrow/ArrowWriter.cs",
+      "sha": "fb7ef3162c9dd91d8515b9def81842b22e874cae"
+    },
+    {
+      "path": "extensions/arrow/AssemblyInfo.cs",
+      "sha": "0197c8bcf48a900943b845a86e7260c218382785"
+    },
+    {
+      "path": "extensions/arrow/Codebook.cs",
+      "sha": "1b1aea6385750bc5b5b4cb7e44aaec04606573fb"
+    },
+    {
+      "path": "extensions/arrow/Directory.Packages.props",
+      "sha": "24e9bcd70c96471280baab0bc77395e55bae10cf"
+    },
+    {
+      "path": "extensions/arrow/Nsiws.Arrow.csproj",
+      "sha": "94cd3008de5a3f7c05dd2e800a6c26fe01462907"
+    },
+    {
+      "path": "extensions/arrow/bootstrap/Bootstrap.cs",
+      "sha": "c8f2cb176f0e8806df1a156c9a0abfbac82a1d63"
+    },
+    {
+      "path": "extensions/arrow/bootstrap/Nsiws.Arrow.Bootstrap.csproj",
+      "sha": "7cfbf987399a10ca264ce04c756fe3228f8d5688"
+    },
+    {
+      "path": "extensions/arrow/core/ArrowEncoder.cs",
+      "sha": "1c5574c8b44c4706aa0f713ca86908781991cd95"
+    },
+    {
+      "path": "extensions/arrow/core/ArrowMeasure.cs",
+      "sha": "6f32c4d6be7ecc3912963c10fe0d5042039e0074"
+    },
+    {
+      "path": "extensions/arrow/core/Codebook.cs",
+      "sha": "b45a0bec2899ddd44d6440736897b5aef9cbc87e"
+    },
+    {
+      "path": "extensions/arrow/core/CompletionStream.cs",
+      "sha": "438f34578f271da026770bee271010052201c063"
+    },
+    {
+      "path": "extensions/arrow/core/Layout.cs",
+      "sha": "306f9f8cd5c2e0c2ac6c6c2970b3f7f0e6306215"
+    },
+    {
+      "path": "extensions/arrow/core/Nsiws.Arrow.Core.csproj",
+      "sha": "f8412c3d427afdfef8be18b3c0f5c806052cf864"
+    },
+    {
+      "path": "extensions/arrow/core/tests/Nsiws.Arrow.Core.Tests.csproj",
+      "sha": "6f136239014e5a0caaf229bf3c4c7b601bf0d23b"
+    },
+    {
+      "path": "extensions/arrow/core/tests/Program.cs",
+      "sha": "bbfe6a61549f48a7b73b39b0e5cf61cbf7f217ac"
+    },
+    {
+      "path": "extensions/arrow/overlay.py",
+      "sha": "dc1fb34433ef0b3ebc06f1cf94fdf025e0c6bdc8"
+    },
+    {
+      "path": "extensions/arrow/tests/Nsiws.Arrow.Tests.csproj",
+      "sha": "3c180021d99e8cdee1d1c52be8b35f1cde8c8d81"
+    },
+    {
+      "path": "extensions/arrow/tests/Program.cs",
+      "sha": "b09ebefe94b6e66d76739bb85123c95a6d048121"
+    },
+    {
+      "path": "benchmarks/arrow-extension/test_overlay.py",
+      "sha": "96b2fdaa2c0d3ccf90d9eacb03b6f62e8e3933d2"
+    },
+    {
+      "path": "doc/release/arrow-v0.1/verify_offline.py",
+      "sha": "949bd5091d6cd33ddbdb8f3f414075345b974537"
+    },
+    {
+      "path": "global.json",
+      "sha": "d46d21e50b3f3284ca3589173cac1e0af1076810"
+    }
+  ]
+}

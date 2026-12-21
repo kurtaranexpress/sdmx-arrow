@@ -1,0 +1,2308 @@
+{
+  "scan_utc": "2026-12-20T16:59:18.238091+00:00",
+  "scan_run": "50652014176",
+  "scan_artifact": "17376982086",
+  "gate_run": "50653023232",
+  "gate_sample": {
+    "organisation": "Eurostat",
+    "compared": 30,
+    "accepted": 30,
+    "disagreements": 0,
+    "errors": 0
+  },
+  "organisations": {
+    "Eurostat": {
+      "scope": "advertised latest versions",
+      "stats": {
+        "Published (catalogues seen)": [
+          8315,
+          8142,
+          8142
+        ],
+        "DSD resolved": [
+          8142,
+          8142,
+          8142
+        ],
+        "DSD unresolved": [
+          173,
+          null,
+          null
+        ],
+        "2.1 only observed (3.0 catalogue checked)": [
+          null,
+          null,
+          null
+        ],
+        "3.0 flow API also available": [
+          null,
+          null,
+          null
+        ],
+        "Only 3.0 flow observed": [
+          null,
+          null,
+          null
+        ],
+        "3.0 catalogue availability unknown": [
+          8315,
+          8142,
+          8142
+        ],
+        "SDMX 3.x-only features detected": [
+          null,
+          null,
+          null
+        ],
+        "3.0 DSD feature status unknown": [
+          8315,
+          8142,
+          8142
+        ],
+        "Single OBS_VALUE": [
+          8142,
+          8142,
+          8142
+        ],
+        "Single measure, another ID": [
+          0,
+          0,
+          0
+        ],
+        "Multiple measures": [
+          0,
+          0,
+          0
+        ],
+        "Measure dimension (2.1)": [
+          0,
+          0,
+          0
+        ],
+        "TIME_PERIOD present": [
+          8142,
+          8142,
+          8142
+        ],
+        "No TIME_PERIOD": [
+          0,
+          0,
+          0
+        ],
+        "Dataset attributes": [
+          0,
+          0,
+          0
+        ],
+        "Group attributes": [
+          0,
+          0,
+          0
+        ],
+        "Series attributes": [
+          0,
+          0,
+          0
+        ],
+        "Observation attributes": [
+          8142,
+          8142,
+          8142
+        ],
+        "Unknown attachment level": [
+          0,
+          0,
+          0
+        ],
+        "Groups declared": [
+          0,
+          0,
+          0
+        ],
+        "At least one confirmed >128-code list": [
+          7864,
+          7864,
+          7864
+        ],
+        "Explicit codelist reference unresolved": [
+          6407,
+          6407,
+          6407
+        ],
+        "No explicit codelist reference found": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": {
+        "dimensions": [
+          [
+            7.0,
+            10
+          ],
+          [
+            7.0,
+            10
+          ],
+          [
+            7.0,
+            10
+          ]
+        ],
+        "attributes": [
+          [
+            2.0,
+            2
+          ],
+          [
+            2.0,
+            2
+          ],
+          [
+            2.0,
+            2
+          ]
+        ]
+      },
+      "failures": {
+        "dataflow 3.0.0 \u2014 HTTP Error 400: Bad Request": 2,
+        "codelist 2.1 \u2014 response exceeds scan byte limit": 1
+      },
+      "single_measure_relationship_corrections": 0,
+      "catalogue21_success": true,
+      "catalogue30_success": false,
+      "codelist_refinement": {
+        "scope": "top 60 explicit references",
+        "attempted": 60,
+        "available": 60,
+        "total_explicit_refs": 1011,
+        "wide_unique_lists": 38,
+        "wide_flows": 7864,
+        "utc": "2026-12-20T17:22:43.135615+00:00"
+      },
+      "scan_utc": null,
+      "refinement_utc": "2026-12-20T17:17:27.621511+00:00",
+      "pid_sample_evidence": null
+    },
+    "ECB": {
+      "scope": "advertised latest versions",
+      "stats": {
+        "Published (catalogues seen)": [
+          106,
+          13,
+          104
+        ],
+        "DSD resolved": [
+          104,
+          13,
+          104
+        ],
+        "DSD unresolved": [
+          2,
+          null,
+          null
+        ],
+        "2.1 only observed (3.0 catalogue checked)": [
+          null,
+          null,
+          null
+        ],
+        "3.0 flow API also available": [
+          null,
+          null,
+          null
+        ],
+        "Only 3.0 flow observed": [
+          null,
+          null,
+          null
+        ],
+        "3.0 catalogue availability unknown": [
+          106,
+          13,
+          104
+        ],
+        "SDMX 3.x-only features detected": [
+          null,
+          null,
+          null
+        ],
+        "3.0 DSD feature status unknown": [
+          106,
+          13,
+          104
+        ],
+        "Single OBS_VALUE": [
+          104,
+          13,
+          104
+        ],
+        "Single measure, another ID": [
+          0,
+          0,
+          0
+        ],
+        "Multiple measures": [
+          0,
+          0,
+          0
+        ],
+        "Measure dimension (2.1)": [
+          0,
+          0,
+          0
+        ],
+        "TIME_PERIOD present": [
+          104,
+          13,
+          104
+        ],
+        "No TIME_PERIOD": [
+          0,
+          0,
+          0
+        ],
+        "Dataset attributes": [
+          11,
+          0,
+          11
+        ],
+        "Group attributes": [
+          0,
+          0,
+          0
+        ],
+        "Series attributes": [
+          104,
+          13,
+          104
+        ],
+        "Observation attributes": [
+          104,
+          13,
+          104
+        ],
+        "Unknown attachment level": [
+          0,
+          0,
+          0
+        ],
+        "Groups declared": [
+          80,
+          0,
+          80
+        ],
+        "At least one confirmed >128-code list": [
+          104,
+          13,
+          104
+        ],
+        "Explicit codelist reference unresolved": [
+          0,
+          0,
+          0
+        ],
+        "No explicit codelist reference found": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": {
+        "dimensions": [
+          [
+            9.0,
+            20
+          ],
+          [
+            12,
+            20
+          ],
+          [
+            9.0,
+            20
+          ]
+        ],
+        "attributes": [
+          [
+            21.0,
+            30
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            21.0,
+            30
+          ]
+        ]
+      },
+      "failures": {
+        "dataflow 3.0.0 \u2014 HTTP Error 503: Service Temporarily Unavailable": 1
+      },
+      "single_measure_relationship_corrections": 0,
+      "catalogue21_success": true,
+      "catalogue30_success": false,
+      "codelist_refinement": null,
+      "scan_utc": null,
+      "refinement_utc": null,
+      "pid_sample_evidence": null
+    },
+    "OECD": {
+      "scope": "advertised latest versions",
+      "stats": {
+        "Published (catalogues seen)": [
+          1576,
+          1330,
+          1549
+        ],
+        "DSD resolved": [
+          1549,
+          1330,
+          1549
+        ],
+        "DSD unresolved": [
+          27,
+          null,
+          null
+        ],
+        "2.1 only observed (3.0 catalogue checked)": [
+          0,
+          0,
+          0
+        ],
+        "3.0 flow API also available": [
+          1576,
+          1330,
+          1549
+        ],
+        "Only 3.0 flow observed": [
+          0,
+          0,
+          0
+        ],
+        "3.0 catalogue availability unknown": [
+          0,
+          0,
+          0
+        ],
+        "SDMX 3.x-only features detected": [
+          0,
+          0,
+          0
+        ],
+        "3.0 DSD feature status unknown": [
+          161,
+          104,
+          134
+        ],
+        "Single OBS_VALUE": [
+          1549,
+          1330,
+          1549
+        ],
+        "Single measure, another ID": [
+          0,
+          0,
+          0
+        ],
+        "Multiple measures": [
+          0,
+          0,
+          0
+        ],
+        "Measure dimension (2.1)": [
+          0,
+          0,
+          0
+        ],
+        "TIME_PERIOD present": [
+          1487,
+          1330,
+          1487
+        ],
+        "No TIME_PERIOD": [
+          62,
+          0,
+          62
+        ],
+        "Dataset attributes": [
+          205,
+          0,
+          205
+        ],
+        "Group attributes": [
+          0,
+          0,
+          0
+        ],
+        "Series attributes": [
+          1399,
+          1216,
+          1399
+        ],
+        "Observation attributes": [
+          1506,
+          1307,
+          1506
+        ],
+        "Unknown attachment level": [
+          0,
+          0,
+          0
+        ],
+        "Groups declared": [
+          0,
+          0,
+          0
+        ],
+        "At least one confirmed >128-code list": [
+          743,
+          599,
+          743
+        ],
+        "Explicit codelist reference unresolved": [
+          1542,
+          1323,
+          1542
+        ],
+        "No explicit codelist reference found": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": {
+        "dimensions": [
+          [
+            9,
+            30
+          ],
+          [
+            9.0,
+            30
+          ],
+          [
+            9,
+            30
+          ]
+        ],
+        "attributes": [
+          [
+            4,
+            45
+          ],
+          [
+            4.0,
+            45
+          ],
+          [
+            4,
+            45
+          ]
+        ]
+      },
+      "failures": {},
+      "single_measure_relationship_corrections": 0,
+      "catalogue21_success": true,
+      "catalogue30_success": true,
+      "codelist_refinement": null,
+      "scan_utc": null,
+      "refinement_utc": "2026-12-20T18:03:51.621211+00:00",
+      "pid_sample_evidence": null
+    },
+    "ABS": {
+      "scope": "advertised latest versions",
+      "stats": {
+        "Published (catalogues seen)": [
+          1229,
+          802,
+          1228
+        ],
+        "DSD resolved": [
+          1228,
+          802,
+          1228
+        ],
+        "DSD unresolved": [
+          1,
+          null,
+          null
+        ],
+        "2.1 only observed (3.0 catalogue checked)": [
+          0,
+          0,
+          0
+        ],
+        "3.0 flow API also available": [
+          1229,
+          802,
+          1228
+        ],
+        "Only 3.0 flow observed": [
+          0,
+          0,
+          0
+        ],
+        "3.0 catalogue availability unknown": [
+          0,
+          0,
+          0
+        ],
+        "SDMX 3.x-only features detected": [
+          null,
+          null,
+          null
+        ],
+        "3.0 DSD feature status unknown": [
+          1229,
+          802,
+          1228
+        ],
+        "Single OBS_VALUE": [
+          1228,
+          802,
+          1228
+        ],
+        "Single measure, another ID": [
+          0,
+          0,
+          0
+        ],
+        "Multiple measures": [
+          0,
+          0,
+          0
+        ],
+        "Measure dimension (2.1)": [
+          0,
+          0,
+          0
+        ],
+        "TIME_PERIOD present": [
+          1228,
+          802,
+          1228
+        ],
+        "No TIME_PERIOD": [
+          0,
+          0,
+          0
+        ],
+        "Dataset attributes": [
+          426,
+          0,
+          426
+        ],
+        "Group attributes": [
+          0,
+          0,
+          0
+        ],
+        "Series attributes": [
+          177,
+          174,
+          177
+        ],
+        "Observation attributes": [
+          600,
+          174,
+          600
+        ],
+        "Unknown attachment level": [
+          0,
+          0,
+          0
+        ],
+        "Groups declared": [
+          0,
+          0,
+          0
+        ],
+        "At least one confirmed >128-code list": [
+          993,
+          590,
+          993
+        ],
+        "Explicit codelist reference unresolved": [
+          1089,
+          664,
+          1089
+        ],
+        "No explicit codelist reference found": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": {
+        "dimensions": [
+          [
+            7.0,
+            10
+          ],
+          [
+            6.0,
+            10
+          ],
+          [
+            7.0,
+            10
+          ]
+        ],
+        "attributes": [
+          [
+            0.0,
+            5
+          ],
+          [
+            0.0,
+            5
+          ],
+          [
+            0.0,
+            5
+          ]
+        ]
+      },
+      "failures": {
+        "datastructure 3.0.0 \u2014 The read operation timed out": 1
+      },
+      "single_measure_relationship_corrections": 0,
+      "catalogue21_success": true,
+      "catalogue30_success": true,
+      "codelist_refinement": null,
+      "scan_utc": null,
+      "refinement_utc": null,
+      "pid_sample_evidence": null
+    },
+    "ILO": {
+      "scope": "advertised latest versions",
+      "stats": {
+        "Published (catalogues seen)": [
+          1220,
+          1220,
+          1220
+        ],
+        "DSD resolved": [
+          1220,
+          1220,
+          1220
+        ],
+        "DSD unresolved": [
+          0,
+          0,
+          0
+        ],
+        "2.1 only observed (3.0 catalogue checked)": [
+          null,
+          null,
+          null
+        ],
+        "3.0 flow API also available": [
+          null,
+          null,
+          null
+        ],
+        "Only 3.0 flow observed": [
+          null,
+          null,
+          null
+        ],
+        "3.0 catalogue availability unknown": [
+          1220,
+          1220,
+          1220
+        ],
+        "SDMX 3.x-only features detected": [
+          null,
+          null,
+          null
+        ],
+        "3.0 DSD feature status unknown": [
+          1220,
+          1220,
+          1220
+        ],
+        "Single OBS_VALUE": [
+          1220,
+          1220,
+          1220
+        ],
+        "Single measure, another ID": [
+          0,
+          0,
+          0
+        ],
+        "Multiple measures": [
+          0,
+          0,
+          0
+        ],
+        "Measure dimension (2.1)": [
+          0,
+          0,
+          0
+        ],
+        "TIME_PERIOD present": [
+          1220,
+          1220,
+          1220
+        ],
+        "No TIME_PERIOD": [
+          0,
+          0,
+          0
+        ],
+        "Dataset attributes": [
+          0,
+          0,
+          0
+        ],
+        "Group attributes": [
+          0,
+          0,
+          0
+        ],
+        "Series attributes": [
+          1220,
+          1220,
+          1220
+        ],
+        "Observation attributes": [
+          1220,
+          1220,
+          1220
+        ],
+        "Unknown attachment level": [
+          0,
+          0,
+          0
+        ],
+        "Groups declared": [
+          0,
+          0,
+          0
+        ],
+        "At least one confirmed >128-code list": [
+          1220,
+          1220,
+          1220
+        ],
+        "Explicit codelist reference unresolved": [
+          0,
+          0,
+          0
+        ],
+        "No explicit codelist reference found": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": {
+        "dimensions": [
+          [
+            7.0,
+            12
+          ],
+          [
+            7.0,
+            12
+          ],
+          [
+            7.0,
+            12
+          ]
+        ],
+        "attributes": [
+          [
+            11.0,
+            11
+          ],
+          [
+            11.0,
+            11
+          ],
+          [
+            11.0,
+            11
+          ]
+        ]
+      },
+      "failures": {
+        "dataflow 2.1 \u2014 HTTP Error 403: Forbidden": 2,
+        "dataflow 3.0.0 \u2014 HTTP Error 406: Not Acceptable": 1,
+        "codelist 2.1 \u2014 HTTP Error 413: Payload Too Large": 1
+      },
+      "single_measure_relationship_corrections": 0,
+      "catalogue21_success": true,
+      "catalogue30_success": false,
+      "codelist_refinement": {
+        "scope": "all explicit references",
+        "attempted": 55,
+        "available": 55,
+        "total_explicit_refs": 55,
+        "wide_unique_lists": 8,
+        "wide_flows": 1220,
+        "utc": "2026-12-20T17:22:13.556335+00:00"
+      },
+      "scan_utc": null,
+      "refinement_utc": null,
+      "pid_sample_evidence": null
+    },
+    "UNICEF": {
+      "scope": "advertised latest versions",
+      "stats": {
+        "Published (catalogues seen)": [
+          58,
+          53,
+          58
+        ],
+        "DSD resolved": [
+          58,
+          53,
+          58
+        ],
+        "DSD unresolved": [
+          0,
+          0,
+          0
+        ],
+        "2.1 only observed (3.0 catalogue checked)": [
+          null,
+          null,
+          null
+        ],
+        "3.0 flow API also available": [
+          null,
+          null,
+          null
+        ],
+        "Only 3.0 flow observed": [
+          null,
+          null,
+          null
+        ],
+        "3.0 catalogue availability unknown": [
+          58,
+          53,
+          58
+        ],
+        "SDMX 3.x-only features detected": [
+          null,
+          null,
+          null
+        ],
+        "3.0 DSD feature status unknown": [
+          58,
+          53,
+          58
+        ],
+        "Single OBS_VALUE": [
+          58,
+          53,
+          58
+        ],
+        "Single measure, another ID": [
+          0,
+          0,
+          0
+        ],
+        "Multiple measures": [
+          0,
+          0,
+          0
+        ],
+        "Measure dimension (2.1)": [
+          0,
+          0,
+          0
+        ],
+        "TIME_PERIOD present": [
+          58,
+          53,
+          58
+        ],
+        "No TIME_PERIOD": [
+          0,
+          0,
+          0
+        ],
+        "Dataset attributes": [
+          5,
+          0,
+          5
+        ],
+        "Group attributes": [
+          0,
+          0,
+          0
+        ],
+        "Series attributes": [
+          52,
+          48,
+          52
+        ],
+        "Observation attributes": [
+          54,
+          49,
+          54
+        ],
+        "Unknown attachment level": [
+          0,
+          0,
+          0
+        ],
+        "Groups declared": [
+          0,
+          0,
+          0
+        ],
+        "At least one confirmed >128-code list": [
+          58,
+          53,
+          58
+        ],
+        "Explicit codelist reference unresolved": [
+          0,
+          0,
+          0
+        ],
+        "No explicit codelist reference found": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": {
+        "dimensions": [
+          [
+            7.0,
+            16
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            7.0,
+            16
+          ]
+        ],
+        "attributes": [
+          [
+            10.0,
+            21
+          ],
+          [
+            10,
+            21
+          ],
+          [
+            10.0,
+            21
+          ]
+        ]
+      },
+      "failures": {
+        "dataflow 3.0.0 \u2014 HTTP Error 404: Not Found": 1
+      },
+      "single_measure_relationship_corrections": 0,
+      "catalogue21_success": true,
+      "catalogue30_success": false,
+      "codelist_refinement": null,
+      "scan_utc": null,
+      "refinement_utc": null,
+      "pid_sample_evidence": null
+    },
+    "IMF": {
+      "scope": "advertised latest versions",
+      "stats": {
+        "Published (catalogues seen)": [
+          237,
+          1,
+          234
+        ],
+        "DSD resolved": [
+          234,
+          1,
+          234
+        ],
+        "DSD unresolved": [
+          3,
+          null,
+          null
+        ],
+        "2.1 only observed (3.0 catalogue checked)": [
+          0,
+          0,
+          0
+        ],
+        "3.0 flow API also available": [
+          234,
+          1,
+          234
+        ],
+        "Only 3.0 flow observed": [
+          3,
+          null,
+          null
+        ],
+        "3.0 catalogue availability unknown": [
+          0,
+          0,
+          0
+        ],
+        "SDMX 3.x-only features detected": [
+          0,
+          0,
+          0
+        ],
+        "3.0 DSD feature status unknown": [
+          230,
+          0,
+          227
+        ],
+        "Single OBS_VALUE": [
+          234,
+          1,
+          234
+        ],
+        "Single measure, another ID": [
+          0,
+          0,
+          0
+        ],
+        "Multiple measures": [
+          0,
+          0,
+          0
+        ],
+        "Measure dimension (2.1)": [
+          0,
+          0,
+          0
+        ],
+        "TIME_PERIOD present": [
+          234,
+          1,
+          234
+        ],
+        "No TIME_PERIOD": [
+          0,
+          0,
+          0
+        ],
+        "Dataset attributes": [
+          233,
+          0,
+          233
+        ],
+        "Group attributes": [
+          224,
+          0,
+          224
+        ],
+        "Series attributes": [
+          228,
+          1,
+          228
+        ],
+        "Observation attributes": [
+          233,
+          1,
+          233
+        ],
+        "Unknown attachment level": [
+          0,
+          0,
+          0
+        ],
+        "Groups declared": [
+          224,
+          0,
+          224
+        ],
+        "At least one confirmed >128-code list": [
+          2,
+          1,
+          2
+        ],
+        "Explicit codelist reference unresolved": [
+          0,
+          0,
+          0
+        ],
+        "No explicit codelist reference found": [
+          232,
+          0,
+          232
+        ]
+      },
+      "size": {
+        "dimensions": [
+          [
+            5.0,
+            19
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            5.0,
+            19
+          ]
+        ],
+        "attributes": [
+          [
+            37.5,
+            62
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            37.5,
+            62
+          ]
+        ]
+      },
+      "failures": {
+        "codelist 2.1 \u2014 response exceeds scan byte limit": 1
+      },
+      "single_measure_relationship_corrections": 0,
+      "catalogue21_success": true,
+      "catalogue30_success": true,
+      "codelist_refinement": {
+        "scope": "all explicit references",
+        "attempted": 40,
+        "available": 40,
+        "total_explicit_refs": 40,
+        "wide_unique_lists": 13,
+        "wide_flows": 2,
+        "utc": "2026-12-20T17:22:15.438406+00:00"
+      },
+      "scan_utc": null,
+      "refinement_utc": null,
+      "pid_sample_evidence": null
+    },
+    "BIS": {
+      "scope": "advertised latest versions",
+      "stats": {
+        "Published (catalogues seen)": [
+          29,
+          10,
+          29
+        ],
+        "DSD resolved": [
+          29,
+          10,
+          29
+        ],
+        "DSD unresolved": [
+          0,
+          0,
+          0
+        ],
+        "2.1 only observed (3.0 catalogue checked)": [
+          0,
+          0,
+          0
+        ],
+        "3.0 flow API also available": [
+          29,
+          10,
+          29
+        ],
+        "Only 3.0 flow observed": [
+          0,
+          0,
+          0
+        ],
+        "3.0 catalogue availability unknown": [
+          0,
+          0,
+          0
+        ],
+        "SDMX 3.x-only features detected": [
+          0,
+          0,
+          0
+        ],
+        "3.0 DSD feature status unknown": [
+          0,
+          0,
+          0
+        ],
+        "Single OBS_VALUE": [
+          29,
+          10,
+          29
+        ],
+        "Single measure, another ID": [
+          0,
+          0,
+          0
+        ],
+        "Multiple measures": [
+          0,
+          0,
+          0
+        ],
+        "Measure dimension (2.1)": [
+          0,
+          0,
+          0
+        ],
+        "TIME_PERIOD present": [
+          29,
+          10,
+          29
+        ],
+        "No TIME_PERIOD": [
+          0,
+          0,
+          0
+        ],
+        "Dataset attributes": [
+          14,
+          0,
+          14
+        ],
+        "Group attributes": [
+          8,
+          0,
+          8
+        ],
+        "Series attributes": [
+          28,
+          9,
+          28
+        ],
+        "Observation attributes": [
+          29,
+          10,
+          29
+        ],
+        "Unknown attachment level": [
+          0,
+          0,
+          0
+        ],
+        "Groups declared": [
+          13,
+          0,
+          13
+        ],
+        "At least one confirmed >128-code list": [
+          28,
+          9,
+          28
+        ],
+        "Explicit codelist reference unresolved": [
+          4,
+          1,
+          4
+        ],
+        "No explicit codelist reference found": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": {
+        "dimensions": [
+          [
+            8,
+            19
+          ],
+          [
+            8.0,
+            13
+          ],
+          [
+            8,
+            19
+          ]
+        ],
+        "attributes": [
+          [
+            10,
+            28
+          ],
+          [
+            12.0,
+            14
+          ],
+          [
+            10,
+            28
+          ]
+        ]
+      },
+      "failures": {},
+      "single_measure_relationship_corrections": 29,
+      "catalogue21_success": true,
+      "catalogue30_success": true,
+      "codelist_refinement": null,
+      "scan_utc": null,
+      "refinement_utc": null,
+      "pid_sample_evidence": null
+    },
+    "INSEE": {
+      "scope": "Latest catalogue, bounded DSD reference retry; unresolved entries not classified",
+      "stats": {
+        "Published (catalogues seen)": [
+          230,
+          230,
+          230
+        ],
+        "DSD resolved": [
+          230,
+          230,
+          230
+        ],
+        "DSD unresolved": [
+          0,
+          0,
+          0
+        ],
+        "2.1 only observed (3.0 catalogue checked)": [
+          null,
+          null,
+          null
+        ],
+        "3.0 flow API also available": [
+          null,
+          null,
+          null
+        ],
+        "Only 3.0 flow observed": [
+          null,
+          null,
+          null
+        ],
+        "3.0 catalogue availability unknown": [
+          230,
+          230,
+          230
+        ],
+        "SDMX 3.x-only features detected": [
+          null,
+          null,
+          null
+        ],
+        "3.0 DSD feature status unknown": [
+          230,
+          230,
+          230
+        ],
+        "Single OBS_VALUE": [
+          230,
+          230,
+          230
+        ],
+        "Single measure, another ID": [
+          0,
+          0,
+          0
+        ],
+        "Multiple measures": [
+          0,
+          0,
+          0
+        ],
+        "Measure dimension (2.1)": [
+          0,
+          0,
+          0
+        ],
+        "TIME_PERIOD present": [
+          230,
+          230,
+          230
+        ],
+        "No TIME_PERIOD": [
+          0,
+          0,
+          0
+        ],
+        "Dataset attributes": [
+          0,
+          0,
+          0
+        ],
+        "Group attributes": [
+          0,
+          0,
+          0
+        ],
+        "Series attributes": [
+          230,
+          230,
+          230
+        ],
+        "Observation attributes": [
+          0,
+          0,
+          0
+        ],
+        "Unknown attachment level": [
+          0,
+          0,
+          0
+        ],
+        "Groups declared": [
+          0,
+          0,
+          0
+        ],
+        "At least one confirmed >128-code list": [
+          0,
+          0,
+          0
+        ],
+        "Explicit codelist reference unresolved": [
+          230,
+          230,
+          230
+        ],
+        "No explicit codelist reference found": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": {
+        "dimensions": [
+          [
+            10.0,
+            18
+          ],
+          [
+            10.0,
+            18
+          ],
+          [
+            10.0,
+            18
+          ]
+        ],
+        "attributes": [
+          [
+            12.0,
+            14
+          ],
+          [
+            12.0,
+            14
+          ],
+          [
+            12.0,
+            14
+          ]
+        ]
+      },
+      "failures": {
+        "datastructure 2.1 \u2014 <urlopen error [Errno 104] Connection reset by peer>": 1
+      },
+      "single_measure_relationship_corrections": 0,
+      "catalogue21_success": true,
+      "catalogue30_success": false,
+      "codelist_refinement": null,
+      "scan_utc": null,
+      "refinement_utc": "2026-12-20T17:43:41.071000+00:00",
+      "pid_sample_evidence": null
+    },
+    "Bundesbank": {
+      "scope": "advertised latest versions",
+      "stats": {
+        "Published (catalogues seen)": [
+          94,
+          94,
+          94
+        ],
+        "DSD resolved": [
+          94,
+          94,
+          94
+        ],
+        "DSD unresolved": [
+          0,
+          0,
+          0
+        ],
+        "2.1 only observed (3.0 catalogue checked)": [
+          null,
+          null,
+          null
+        ],
+        "3.0 flow API also available": [
+          null,
+          null,
+          null
+        ],
+        "Only 3.0 flow observed": [
+          null,
+          null,
+          null
+        ],
+        "3.0 catalogue availability unknown": [
+          94,
+          94,
+          94
+        ],
+        "SDMX 3.x-only features detected": [
+          null,
+          null,
+          null
+        ],
+        "3.0 DSD feature status unknown": [
+          94,
+          94,
+          94
+        ],
+        "Single OBS_VALUE": [
+          94,
+          94,
+          94
+        ],
+        "Single measure, another ID": [
+          0,
+          0,
+          0
+        ],
+        "Multiple measures": [
+          0,
+          0,
+          0
+        ],
+        "Measure dimension (2.1)": [
+          0,
+          0,
+          0
+        ],
+        "TIME_PERIOD present": [
+          94,
+          94,
+          94
+        ],
+        "No TIME_PERIOD": [
+          0,
+          0,
+          0
+        ],
+        "Dataset attributes": [
+          0,
+          0,
+          0
+        ],
+        "Group attributes": [
+          0,
+          0,
+          0
+        ],
+        "Series attributes": [
+          94,
+          94,
+          94
+        ],
+        "Observation attributes": [
+          94,
+          94,
+          94
+        ],
+        "Unknown attachment level": [
+          0,
+          0,
+          0
+        ],
+        "Groups declared": [
+          0,
+          0,
+          0
+        ],
+        "At least one confirmed >128-code list": [
+          92,
+          92,
+          92
+        ],
+        "Explicit codelist reference unresolved": [
+          94,
+          94,
+          94
+        ],
+        "No explicit codelist reference found": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": {
+        "dimensions": [
+          [
+            9.0,
+            22
+          ],
+          [
+            9.0,
+            22
+          ],
+          [
+            9.0,
+            22
+          ]
+        ],
+        "attributes": [
+          [
+            27.0,
+            59
+          ],
+          [
+            27.0,
+            59
+          ],
+          [
+            27.0,
+            59
+          ]
+        ]
+      },
+      "failures": {},
+      "single_measure_relationship_corrections": 0,
+      "catalogue21_success": true,
+      "catalogue30_success": false,
+      "codelist_refinement": null,
+      "scan_utc": null,
+      "refinement_utc": null,
+      "pid_sample_evidence": null
+    },
+    "StatCan": {
+      "scope": "advertised latest versions",
+      "stats": {
+        "Published (catalogues seen)": [
+          null,
+          null,
+          null
+        ],
+        "DSD resolved": [
+          null,
+          null,
+          null
+        ],
+        "DSD unresolved": [
+          null,
+          null,
+          null
+        ],
+        "2.1 only observed (3.0 catalogue checked)": [
+          null,
+          null,
+          null
+        ],
+        "3.0 flow API also available": [
+          null,
+          null,
+          null
+        ],
+        "Only 3.0 flow observed": [
+          null,
+          null,
+          null
+        ],
+        "3.0 catalogue availability unknown": [
+          null,
+          null,
+          null
+        ],
+        "SDMX 3.x-only features detected": [
+          null,
+          null,
+          null
+        ],
+        "3.0 DSD feature status unknown": [
+          null,
+          null,
+          null
+        ],
+        "Single OBS_VALUE": [
+          null,
+          null,
+          null
+        ],
+        "Single measure, another ID": [
+          null,
+          null,
+          null
+        ],
+        "Multiple measures": [
+          null,
+          null,
+          null
+        ],
+        "Measure dimension (2.1)": [
+          null,
+          null,
+          null
+        ],
+        "TIME_PERIOD present": [
+          null,
+          null,
+          null
+        ],
+        "No TIME_PERIOD": [
+          null,
+          null,
+          null
+        ],
+        "Dataset attributes": [
+          null,
+          null,
+          null
+        ],
+        "Group attributes": [
+          null,
+          null,
+          null
+        ],
+        "Series attributes": [
+          null,
+          null,
+          null
+        ],
+        "Observation attributes": [
+          null,
+          null,
+          null
+        ],
+        "Unknown attachment level": [
+          null,
+          null,
+          null
+        ],
+        "Groups declared": [
+          null,
+          null,
+          null
+        ],
+        "At least one confirmed >128-code list": [
+          null,
+          null,
+          null
+        ],
+        "Explicit codelist reference unresolved": [
+          null,
+          null,
+          null
+        ],
+        "No explicit codelist reference found": [
+          null,
+          null,
+          null
+        ]
+      },
+      "size": {
+        "dimensions": [
+          null,
+          null,
+          null
+        ],
+        "attributes": [
+          null,
+          null,
+          null
+        ]
+      },
+      "failures": {
+        "dataflow 2.1 \u2014 HTTP Error 404: Not Found": 1,
+        "datastructure 2.1 \u2014 HTTP Error 404: Not Found": 1
+      },
+      "single_measure_relationship_corrections": 0,
+      "catalogue21_success": false,
+      "catalogue30_success": false,
+      "codelist_refinement": null,
+      "scan_utc": null,
+      "refinement_utc": null,
+      "pid_sample_evidence": {
+        "samples": [
+          {
+            "pid": "13100101",
+            "dsd": [
+              "StatCan",
+              "Data_Structure_13100101",
+              "1.0"
+            ],
+            "profile": {
+              "dimensions": 4,
+              "attributes": 9,
+              "time": true,
+              "measure": "OBS_VALUE",
+              "measure_dimension": false,
+              "groups": false,
+              "attribute_levels": {
+                "series": 2,
+                "observation": 7
+              },
+              "positive_3x_features": [],
+              "codelist_refs": [
+                [
+                  "StatCan",
+                  "CL_DGUID",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_Geography",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_North_American_Industry_Classification_System__NAICS_",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_SCALAR_FACTOR",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_SECURITY_LEVEL",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_STATUS_CAN",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_SYMBOL",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_Summary_statistics",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_TERMINATED",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_UOM",
+                  "1.0"
+                ]
+              ],
+              "reasons": [],
+              "v1_python_estimate": true,
+              "parity_structural_projection": true
+            }
+          },
+          {
+            "pid": "18100002",
+            "dsd": [
+              "StatCan",
+              "Data_Structure_18100002",
+              "1.0"
+            ],
+            "profile": {
+              "dimensions": 3,
+              "attributes": 9,
+              "time": true,
+              "measure": "OBS_VALUE",
+              "measure_dimension": false,
+              "groups": false,
+              "attribute_levels": {
+                "series": 2,
+                "observation": 7
+              },
+              "positive_3x_features": [],
+              "codelist_refs": [
+                [
+                  "StatCan",
+                  "CL_DGUID",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_Geography",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_Products",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_SCALAR_FACTOR",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_SECURITY_LEVEL",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_STATUS_CAN",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_SYMBOL",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_TERMINATED",
+                  "1.0"
+                ],
+                [
+                  "StatCan",
+                  "CL_UOM",
+                  "1.0"
+                ]
+              ],
+              "reasons": [],
+              "v1_python_estimate": true,
+              "parity_structural_projection": true
+            }
+          }
+        ],
+        "failures": [],
+        "scope": "Documented PID-specific structures, not representative or a dataflow catalogue; excluded from aggregate denominator."
+      }
+    },
+    "UN SDG": {
+      "scope": "SDG Harmonized Global Dataflow only",
+      "stats": {
+        "Published (catalogues seen)": [
+          1,
+          1,
+          1
+        ],
+        "DSD resolved": [
+          1,
+          1,
+          1
+        ],
+        "DSD unresolved": [
+          0,
+          0,
+          0
+        ],
+        "2.1 only observed (3.0 catalogue checked)": [
+          null,
+          null,
+          null
+        ],
+        "3.0 flow API also available": [
+          null,
+          null,
+          null
+        ],
+        "Only 3.0 flow observed": [
+          null,
+          null,
+          null
+        ],
+        "3.0 catalogue availability unknown": [
+          1,
+          1,
+          1
+        ],
+        "SDMX 3.x-only features detected": [
+          null,
+          null,
+          null
+        ],
+        "3.0 DSD feature status unknown": [
+          1,
+          1,
+          1
+        ],
+        "Single OBS_VALUE": [
+          1,
+          1,
+          1
+        ],
+        "Single measure, another ID": [
+          0,
+          0,
+          0
+        ],
+        "Multiple measures": [
+          0,
+          0,
+          0
+        ],
+        "Measure dimension (2.1)": [
+          0,
+          0,
+          0
+        ],
+        "TIME_PERIOD present": [
+          1,
+          1,
+          1
+        ],
+        "No TIME_PERIOD": [
+          0,
+          0,
+          0
+        ],
+        "Dataset attributes": [
+          0,
+          0,
+          0
+        ],
+        "Group attributes": [
+          0,
+          0,
+          0
+        ],
+        "Series attributes": [
+          1,
+          1,
+          1
+        ],
+        "Observation attributes": [
+          1,
+          1,
+          1
+        ],
+        "Unknown attachment level": [
+          0,
+          0,
+          0
+        ],
+        "Groups declared": [
+          0,
+          0,
+          0
+        ],
+        "At least one confirmed >128-code list": [
+          1,
+          1,
+          1
+        ],
+        "Explicit codelist reference unresolved": [
+          1,
+          1,
+          1
+        ],
+        "No explicit codelist reference found": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": {
+        "dimensions": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "attributes": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ]
+      },
+      "failures": {},
+      "single_measure_relationship_corrections": 0,
+      "catalogue21_success": true,
+      "catalogue30_success": false,
+      "codelist_refinement": null,
+      "scan_utc": null,
+      "refinement_utc": null,
+      "pid_sample_evidence": null
+    },
+    "ISTAT": {
+      "scope": "IstatData official public latest catalogue (20 s request spacing)",
+      "stats": {
+        "Published (catalogues seen)": [
+          5099,
+          null,
+          null
+        ],
+        "DSD resolved": [
+          0,
+          0,
+          0
+        ],
+        "DSD unresolved": [
+          5099,
+          null,
+          null
+        ],
+        "2.1 only observed (3.0 catalogue checked)": [
+          null,
+          null,
+          null
+        ],
+        "3.0 flow API also available": [
+          null,
+          null,
+          null
+        ],
+        "Only 3.0 flow observed": [
+          null,
+          null,
+          null
+        ],
+        "3.0 catalogue availability unknown": [
+          5099,
+          null,
+          null
+        ],
+        "SDMX 3.x-only features detected": [
+          null,
+          null,
+          null
+        ],
+        "3.0 DSD feature status unknown": [
+          5099,
+          null,
+          null
+        ],
+        "Single OBS_VALUE": [
+          null,
+          null,
+          null
+        ],
+        "Single measure, another ID": [
+          null,
+          null,
+          null
+        ],
+        "Multiple measures": [
+          null,
+          null,
+          null
+        ],
+        "Measure dimension (2.1)": [
+          null,
+          null,
+          null
+        ],
+        "TIME_PERIOD present": [
+          null,
+          null,
+          null
+        ],
+        "No TIME_PERIOD": [
+          null,
+          null,
+          null
+        ],
+        "Dataset attributes": [
+          null,
+          null,
+          null
+        ],
+        "Group attributes": [
+          null,
+          null,
+          null
+        ],
+        "Series attributes": [
+          null,
+          null,
+          null
+        ],
+        "Observation attributes": [
+          null,
+          null,
+          null
+        ],
+        "Unknown attachment level": [
+          null,
+          null,
+          null
+        ],
+        "Groups declared": [
+          null,
+          null,
+          null
+        ],
+        "At least one confirmed >128-code list": [
+          null,
+          null,
+          null
+        ],
+        "Explicit codelist reference unresolved": [
+          null,
+          null,
+          null
+        ],
+        "No explicit codelist reference found": [
+          null,
+          null,
+          null
+        ]
+      },
+      "size": {
+        "dimensions": [
+          null,
+          null,
+          null
+        ],
+        "attributes": [
+          null,
+          null,
+          null
+        ]
+      },
+      "failures": {
+        "datastructure 2.1 \u2014 The read operation timed out": 1,
+        "dataflow 3.0.0 \u2014 The read operation timed out": 1
+      },
+      "single_measure_relationship_corrections": 0,
+      "catalogue21_success": true,
+      "catalogue30_success": false,
+      "codelist_refinement": null,
+      "scan_utc": "2026-12-20T17:41:07.542708+00:00",
+      "refinement_utc": null,
+      "pid_sample_evidence": null
+    }
+  },
+  "refinement_run": "50655599737",
+  "refinement_artifact": "17378135947",
+  "refinement_utc": "2026-12-20T17:17:27.621511+00:00",
+  "codelist_refinement_run": "50656110187",
+  "codelist_refinement_artifact": "17377934280",
+  "istat_scan_run": "50657421341",
+  "istat_scan_artifact": "17378519847",
+  "insee_refinement_run": "50658413299",
+  "insee_refinement_artifact": "17379485148",
+  "oecd_statcan_refinement_run": "50660435307",
+  "oecd_statcan_refinement_artifact": "17379668201"
+}

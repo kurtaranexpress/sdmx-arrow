@@ -1,0 +1,11 @@
+{
+  "historical_overlay_sha256": "f4a21776e1d12c143a354570804b9c18c62157097d2a1da6d38f5b11b484c16a",
+  "guarded_overlay_sha256": "330eb1dbd8b24517d987dbb664673cfcc64870f8712978485f28490c55733aa0",
+  "different_dlls": [
+    "Plugins/Nsiws.Arrow.Private/Nsiws.Arrow.dll"
+  ],
+  "same_stock_baseline": true,
+  "same_packages_core_bootstrap": true,
+  "historical_adapter_sha256": "3c091ec32ef050753de142a67a498d95cdcc2bf5edc11b8d8b6aaaf169911483",
+  "guarded_adapter_sha256": "05753f6af5c435f5533b9887c4d6ef615447bf4d6bcf243547b7161067a6a9c1"
+}

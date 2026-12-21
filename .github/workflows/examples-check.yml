@@ -1,0 +1,49 @@
+name: Examples check
+# Runs the Python and R reading examples offline on a fictional sample stream,
+# and checks that both refuse a stream without the end-of-stream marker.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - 'examples/**'
+      - '.github/workflows/examples-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Python example
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: pyarrow==25.0.1 pandas==3.0.5 polars==2.2.0 duckdb==2.0.1
+          cd "$RUNNER_TEMP"
+          python "$GITHUB_WORKSPACE/examples/python/make_sample_stream.py" sample.arrows
+          for tool in pandas polars duckdb; do
+            python "$GITHUB_WORKSPACE/examples/python/read_sdmx_arrow.py" --file sample.arrows --to "$tool"
+          done
+          head -c -8 sample.arrows > truncated.arrows
+          if python "$GITHUB_WORKSPACE/examples/python/read_sdmx_arrow.py" --file truncated.arrows; then
+            echo "a stream without end-of-stream marker was accepted"; exit 1
+          fi
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: R example
+        run: |
+          set -euo pipefail
+          Rscript -e 'install.packages("arrow")'
+          cd "$RUNNER_TEMP"
+          Rscript "$GITHUB_WORKSPACE/examples/r/read_sdmx_arrow.R" --file sample.arrows
+          if Rscript "$GITHUB_WORKSPACE/examples/r/read_sdmx_arrow.R" --file truncated.arrows; then
+            echo "a stream without end-of-stream marker was accepted"; exit 1
+          fi
