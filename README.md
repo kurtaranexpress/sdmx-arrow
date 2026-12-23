@@ -231,6 +231,7 @@ Installation and rollback steps are in the
 | [Installation and rollback](doc/release/arrow-v0.1/INSTALL-ROLLBACK.md) | Side-by-side install, public-data confirmation, rollback |
 | [Acceptance record](doc/release/arrow-v0.1/ACCEPTANCE-2026-12-20.md) | Linux, IIS and Kubernetes acceptance, guard scenarios, release matrix |
 | [Re-acceptance after parity](doc/release/arrow-v0.1/REACCEPTANCE-PARITY-2026-12-20.md) | Same matrix on the parity code, wide dictionaries, unchanged speed and CPU ratios |
+| [0.1.1 acceptance](doc/release/arrow-v0.1/ACCEPTANCE-0.1.1-2026-12-24.md) | Float64 profiles; Linux, Kubernetes and IIS accepted again |
 | [Examples](examples/README.md) | Python and R readers, fictional sample stream |
 | [Measurement report](../../releases) | PDF on the Releases page: method, every measurement, use cases |
 | [Changelog](CHANGELOG.md) | What changed in each version |

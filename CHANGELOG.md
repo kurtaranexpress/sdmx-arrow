@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 — unreleased
+## 0.1.1 — December 2026
 
 Fix: services that store the measure as a double publish values with up to
 15 significant digits (for example `12.3456789012345`). The decimal profiles
@@ -14,6 +14,8 @@ the stream and only the text profiles worked.
 - The existing seven profiles, their names, ordinals and output are unchanged;
   the new profiles are appended and negotiated explicitly.
 - The decimal profiles' refusal message names the float64 and text profiles.
+- Accepted again on Linux, Kubernetes and Windows IIS with the float64
+  profiles included ([acceptance record](doc/release/arrow-v0.1/ACCEPTANCE-0.1.1-2026-12-24.md)).
 
 ## 0.1.0 — December 2026
 
