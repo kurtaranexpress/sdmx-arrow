@@ -42,7 +42,7 @@ public sealed class ArrowEncoder : IDisposable
 
     private readonly CompletionStream stream;
     private readonly Profile profile;
-    private readonly bool isText;
+    private readonly bool isText, isFloat64;
 
     // For each attribute column: true when it has a coded representation.
     // An empty coded value is written as null instead of an empty code.
@@ -54,6 +54,7 @@ public sealed class ArrowEncoder : IDisposable
     // Created in Begin, then rebuilt after every batch (see Reset).
     private ArrowStreamWriter? writer;
     private Decimal128Array.Builder? numeric;
+    private DoubleArray.Builder? dbl;
     private StringArray.Builder? text;
 
     private bool started, closed, failed, disposed;
@@ -146,6 +147,7 @@ public sealed class ArrowEncoder : IDisposable
         stream = new CompletionStream(output);
         this.profile = profile;
         isText = Profiles.IsText(profile);
+        isFloat64 = Profiles.IsFloat64(profile);
         dimCols = layout.Dimensions.Select(d => new Column(books.GetValueOrDefault(d))).ToArray();
         attrCols = layout.Attributes.Select(d => new Column(books.GetValueOrDefault(d))).ToArray();
         codedAttrs = layout.Attributes.Select(layout.Coded.Contains).ToArray();
@@ -174,7 +176,7 @@ public sealed class ArrowEncoder : IDisposable
         // Columns: dimensions (non-nullable), OBS_VALUE, attributes (nullable).
         for (int i = 0; i < dimCols.Length; i++)
             b.Field(new Field(layout.Dimensions[i], dimCols[i].Type, false));
-        b.Field(new Field("OBS_VALUE", isText ? (IArrowType)StringType.Default : DecimalType, true));
+        b.Field(new Field("OBS_VALUE", isText ? StringType.Default : isFloat64 ? DoubleType.Default : DecimalType, true));
         for (int i = 0; i < attrCols.Length; i++)
             b.Field(new Field(layout.Attributes[i], attrCols[i].Type, true));
         schema = b.Build();
@@ -249,7 +251,7 @@ public sealed class ArrowEncoder : IDisposable
     public void AppendRow(ReadOnlySpan<string?> dimensions, ArrowMeasure measure, ReadOnlySpan<string?> attributes)
     {
         Require(started && dimensions.Length == dimCols.Length && attributes.Length == attrCols.Length &&
-                measure.IsText == isText, "Invalid observation shape or measure profile.");
+                measure.IsText == isText && measure.IsFloat64 == isFloat64, "Invalid observation shape or measure profile.");
         try
         {
             for (int i = 0; i < dimCols.Length; i++)
@@ -264,6 +266,13 @@ public sealed class ArrowEncoder : IDisposable
                     text!.AppendNull();
                 else
                     text!.Append(measure.Text);
+            }
+            else if (isFloat64)
+            {
+                if (measure.Double.HasValue)
+                    dbl!.Append(measure.Double.Value);
+                else
+                    dbl!.AppendNull();
             }
             else
             {
@@ -294,6 +303,8 @@ public sealed class ArrowEncoder : IDisposable
             c.Reset();
         if (isText)
             text = new();
+        else if (isFloat64)
+            dbl = new();
         else
             numeric = new(DecimalType);
         batchRows = 0;
@@ -313,7 +324,7 @@ public sealed class ArrowEncoder : IDisposable
         {
             foreach (var c in dimCols)
                 arrays.Add(c.Build());
-            arrays.Add(isText ? (IArrowArray)text!.Build() : numeric!.Build());
+            arrays.Add(isText ? text!.Build() : isFloat64 ? dbl!.Build() : numeric!.Build());
             foreach (var c in attrCols)
                 arrays.Add(c.Build());
             batch = new RecordBatch(schema, arrays, batchRows);

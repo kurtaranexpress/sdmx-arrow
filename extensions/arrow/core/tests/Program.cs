@@ -84,6 +84,66 @@ using (var stream = new MemoryStream())
 }
 Console.WriteLine("ARROW_CORE_TEST independent dependency, immutable layout, roundtrip, batch boundary, abort passed");
 
+// ---- Float64 profiles: hosts that store the measure as a double ----
+// Synthetic values in the shape such hosts write: 15 significant digits,
+// exponent notation, NaN. Each must come back as the same decimal number.
+{
+    string[] exact = ["12.3456789012345", "1.23456789012345", "0.000123456789012345", "1E-05", "-2.5e+20",
+                      "123456789012345", "0", "-0", "7", "0.1", "100.50", "NaN"];
+    string[] refused = ["0.12345678901234567", "0.30000000000000001", "9007199254740993", "Infinity", "-Infinity", "1e400", "", ".", "1,5", "0x10", " 1"];
+    foreach (var profile in new[] { Profile.Float64, Profile.Float64DictionaryZstd })
+    {
+        using var stream = new MemoryStream();
+        using (var encoder = new ArrowEncoder(stream, profile, layout, Profiles.UsesDictionary(profile) ? books : new Dictionary<string, Codebook>()))
+        {
+            encoder.Begin();
+            foreach (var v in exact)
+                encoder.AppendRow(["A", "2020-01"], encoder.PrepareMeasure(v), ["A", null]);
+            encoder.AppendRow(["B", "2020-02"], encoder.PrepareMeasure(null), [null, null]);
+            encoder.Complete();
+        }
+        using var reader = new ArrowStreamReader(stream.ToArray().AsMemory(), new CompressionCodecFactory());
+        Check(reader.Schema.GetFieldByName("OBS_VALUE").DataType is Apache.Arrow.Types.DoubleType, "Float64 schema");
+        Check(reader.Schema.Metadata["sdmx.arrow.profile"] == profile.ToString(), "Float64 profile metadata");
+        using var batch = reader.ReadNextRecordBatch();
+        var values = (DoubleArray)batch!.Column(2);
+        for (int i = 0; i < exact.Length; i++)
+        {
+            double d = values.GetValue(i)!.Value;
+            bool same = exact[i] == "NaN" ? double.IsNaN(d)
+                : decimal.Parse(d.ToString("R", System.Globalization.CultureInfo.InvariantCulture), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture)
+                  == decimal.Parse(exact[i], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture);
+            Check(same, $"Float64 value changed: {exact[i]}");
+        }
+        Check(values.IsNull(exact.Length), "Float64 missing value not null");
+    }
+    foreach (var v in refused)
+    {
+        using var stream = new MemoryStream();
+        var encoder = new ArrowEncoder(stream, Profile.Float64, layout, new Dictionary<string, Codebook>());
+        encoder.Begin();
+        Throws<NotSupportedException>(() => encoder.PrepareMeasure(v));
+        Throws<NotSupportedException>(() => encoder.Complete());
+        encoder.Dispose();
+        Check(!stream.ToArray().AsSpan().EndsWith(eos), $"Refused float64 value completed the stream: {v}");
+    }
+    // The decimal profiles keep their contract: 15-digit doubles are refused there.
+    {
+        using var stream = new MemoryStream();
+        var encoder = new ArrowEncoder(stream, Profile.Decimal, layout, new Dictionary<string, Codebook>());
+        encoder.Begin();
+        Throws<NotSupportedException>(() => encoder.PrepareMeasure("12.3456789012345"));
+        encoder.Dispose();
+    }
+    Check(Profiles.Mime(Profile.Float64).EndsWith(";profile=sdmx-float64") &&
+          Profiles.Mime(Profile.Float64DictionaryZstd).EndsWith(";profile=sdmx-float64-dict-zstd") &&
+          Profiles.Mime(Profile.Float64WideDictionaryZstd).EndsWith(";profile=sdmx-float64-wide-dict-zstd") &&
+          Profiles.UsesWideDictionary(Profile.Float64WideDictionaryZstd) && !Profiles.UsesDictionary(Profile.Float64) &&
+          Profiles.UsesZstd(Profile.Float64DictionaryZstd) && !Profiles.UsesZstd(Profile.Float64), "Float64 profile capabilities");
+    Check((int)Profile.TextWideDictionaryZstd == 6 && (int)Profile.Float64 == 7, "Profile ordinals moved");
+}
+Console.WriteLine("ARROW_CORE_TEST float64 exact values, NaN, null, refusals, decimal contract kept passed");
+
 // ---- Wide dictionary policy (v2, separately negotiated profiles) ----
 static string[] CodeList(int n)=>Enumerable.Range(0,n).Select(i=>"C"+i.ToString("D7")).Order(StringComparer.Ordinal).ToArray();
 string? wideOut=Environment.GetEnvironmentVariable("ARROW_WIDE_OUT");

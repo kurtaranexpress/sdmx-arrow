@@ -30,6 +30,18 @@ formats and query semantics are untouched.
 | application/vnd.apache.arrow.stream;profile=sdmx-text-dict-zstd | UTF-8 | Zstandard | v1 dictionary |
 | application/vnd.apache.arrow.stream;profile=sdmx-wide-dict-zstd | decimal128(28,10) | Zstandard | wide dictionary ([WIDE-DICTIONARY-V2](WIDE-DICTIONARY-V2.md)) |
 | application/vnd.apache.arrow.stream;profile=sdmx-text-wide-dict-zstd | UTF-8 | Zstandard | wide dictionary ([WIDE-DICTIONARY-V2](WIDE-DICTIONARY-V2.md)) |
+| application/vnd.apache.arrow.stream;profile=sdmx-float64 | float64 | none | none |
+| application/vnd.apache.arrow.stream;profile=sdmx-float64-dict-zstd | float64 | Zstandard | v1 dictionary |
+| application/vnd.apache.arrow.stream;profile=sdmx-float64-wide-dict-zstd | float64 | Zstandard | wide dictionary ([WIDE-DICTIONARY-V2](WIDE-DICTIONARY-V2.md)) |
+
+Measure values are never rounded. A decimal profile accepts a published value
+only when decimal128(28,10) holds it exactly. A float64 profile accepts a
+published value only when the float64 it parses to denotes the same decimal
+number: the shortest round-trip spelling of that double, read as a decimal,
+equals the published value. Every value of at most 15 significant digits
+passes, which covers hosts that store the measure as a double; `NaN` is sent as
+NaN; infinities are refused. Any other value fails the stream (no
+end-of-stream marker), and the client may retry with a text profile.
 
 The profile parameter is project-specific and experimental. IPC buffer
 compression is separate from HTTP Content-Encoding. A text-profile client

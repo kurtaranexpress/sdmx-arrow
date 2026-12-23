@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.1 — unreleased
+
+Fix: services that store the measure as a double publish values with up to
+15 significant digits (for example `12.3456789012345`). The decimal profiles
+cannot hold them exactly, so for such dataflows every numeric profile failed
+the stream and only the text profiles worked.
+
+- Three float64 profiles: `sdmx-float64`, `sdmx-float64-dict-zstd` and
+  `sdmx-float64-wide-dict-zstd`. A value is accepted only when the float64
+  denotes exactly the published number; every value of at most 15 significant
+  digits does. `NaN` is kept; infinities are refused. Nothing is rounded.
+- The existing seven profiles, their names, ordinals and output are unchanged;
+  the new profiles are appended and negotiated explicitly.
+- The decimal profiles' refusal message names the float64 and text profiles.
+
 ## 0.1.0 — December 2026
 
 First public version. Independent experimental work for exact stock

@@ -325,7 +325,7 @@ Summary of the [specification](spec/SDMX-ARROW-FLAT-V1.md):
 | Columns, in order | every dimension in DSD order including `TIME_PERIOD` (non-nullable); `OBS_VALUE` (nullable); every attribute in DSD order (nullable) |
 | Dimension and attribute types | UTF-8, or `dictionary<int8, utf8>` for codelists of 1–128 codes in the dictionary profiles; `dictionary<int8/int16/int32, utf8>` for up to 1,048,576 codes in the wide profiles |
 | `TIME_PERIOD` | UTF-8, the SDMX lexical period; never converted to a date |
-| `OBS_VALUE` | `decimal128(28,10)` (decimal profiles) or UTF-8 (text profiles) |
+| `OBS_VALUE` | `decimal128(28,10)` (decimal profiles), `float64` (float64 profiles) or UTF-8 (text profiles) |
 | Rows | one row per observation, in host order; series values repeated per row |
 | Nulls | a missing attribute is null; an empty coded attribute becomes null; an empty non-coded attribute stays an empty string |
 | Schema metadata | `sdmx.dataflow`, `sdmx.dsd` (URNs), `sdmx.layout` = `sdmx-flat-v1`, `sdmx.series_attributes`, `sdmx.observation_attributes` (JSON arrays), `sdmx.arrow.profile`; when used: `sdmx.dataset_attributes`, `sdmx.groups`, `sdmx.dimension_at_observation`, `sdmx.arrow.dictionary_policy` = `wide-v2` |
@@ -343,10 +343,13 @@ column's dictionary, and clients must not infer sort order from them.
 | `application/vnd.apache.arrow.stream` | decimal128(28,10) | none | no | local, CPU-bound clients |
 | `…;profile=sdmx-zstd` | decimal128(28,10) | Zstandard | no | |
 | `…;profile=sdmx-dict-zstd` | decimal128(28,10) | Zstandard | yes | **default recommendation** |
-| `…;profile=sdmx-text` | UTF-8 | none | no | values that do not fit decimal(28,10) |
+| `…;profile=sdmx-text` | UTF-8 | none | no | values that fit neither decimal(28,10) nor float64 |
 | `…;profile=sdmx-text-dict-zstd` | UTF-8 | Zstandard | yes | as above, compact |
 | `…;profile=sdmx-wide-dict-zstd` | decimal128(28,10) | Zstandard | wide | large code lists (regions, products) |
 | `…;profile=sdmx-text-wide-dict-zstd` | UTF-8 | Zstandard | wide | as above, published text |
+| `…;profile=sdmx-float64` | float64 | none | no | services that store the measure as a double (up to 15 significant digits) |
+| `…;profile=sdmx-float64-dict-zstd` | float64 | Zstandard | yes | as above, compact |
+| `…;profile=sdmx-float64-wide-dict-zstd` | float64 | Zstandard | wide | as above, large code lists |
 
 IPC compression is inside the stream and independent of HTTP
 `Content-Encoding`. A request whose Accept header lists only Arrow types

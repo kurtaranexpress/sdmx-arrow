@@ -7,14 +7,18 @@ namespace Nsiws.Arrow.Core;
 /// </summary>
 /// <remarks>
 /// A profile fixes three independent choices: how OBS_VALUE is typed
-/// (decimal128(28,10) or UTF-8 text), whether record batches are compressed
+/// (decimal128(28,10), float64 or UTF-8 text), whether record batches are compressed
 /// with Zstandard, and whether coded columns are dictionary-encoded.
 /// The enum order is part of the contract: it is the order in which formats
 /// are advertised to the host.
 /// </remarks>
-/// v1 values keep their names and ordinals; the wide-dictionary profiles are
-/// appended and must be negotiated explicitly.
-public enum Profile { Decimal, Zstd, DictionaryZstd, Text, TextDictionaryZstd, WideDictionaryZstd, TextWideDictionaryZstd }
+/// v1 values keep their names and ordinals; the wide-dictionary and float64
+/// profiles are appended and must be negotiated explicitly.
+public enum Profile
+{
+    Decimal, Zstd, DictionaryZstd, Text, TextDictionaryZstd, WideDictionaryZstd, TextWideDictionaryZstd,
+    Float64, Float64DictionaryZstd, Float64WideDictionaryZstd
+}
 
 /// <summary>
 /// Media types and capabilities of each <see cref="Profile"/>.
@@ -27,16 +31,23 @@ public static class Profiles
     /// <summary>True when OBS_VALUE is sent as the published lexical text.</summary>
     public static bool IsText(Profile profile) => profile is Profile.Text or Profile.TextDictionaryZstd or Profile.TextWideDictionaryZstd;
 
+    /// <summary>
+    /// True when OBS_VALUE is sent as float64: for hosts that store the measure
+    /// as a double, whose values often need more than ten fraction digits.
+    /// </summary>
+    public static bool IsFloat64(Profile profile) => profile is Profile.Float64 or Profile.Float64DictionaryZstd or Profile.Float64WideDictionaryZstd;
+
     /// <summary>True when record batches are Zstandard-compressed.</summary>
     public static bool UsesZstd(Profile profile) => profile is Profile.Zstd or Profile.DictionaryZstd or Profile.TextDictionaryZstd
-        or Profile.WideDictionaryZstd or Profile.TextWideDictionaryZstd;
+        or Profile.WideDictionaryZstd or Profile.TextWideDictionaryZstd or Profile.Float64DictionaryZstd or Profile.Float64WideDictionaryZstd;
 
     /// <summary>True when coded dimensions and attributes may be dictionary-encoded.</summary>
     public static bool UsesDictionary(Profile profile) => profile is Profile.DictionaryZstd or Profile.TextDictionaryZstd
-        or Profile.WideDictionaryZstd or Profile.TextWideDictionaryZstd;
+        or Profile.WideDictionaryZstd or Profile.TextWideDictionaryZstd or Profile.Float64DictionaryZstd or Profile.Float64WideDictionaryZstd;
 
     /// <summary>True for the separately negotiated Int8/Int16/Int32 dictionary profiles.</summary>
-    public static bool UsesWideDictionary(Profile profile) => profile is Profile.WideDictionaryZstd or Profile.TextWideDictionaryZstd;
+    public static bool UsesWideDictionary(Profile profile) => profile is Profile.WideDictionaryZstd or Profile.TextWideDictionaryZstd
+        or Profile.Float64WideDictionaryZstd;
 
     /// <summary>
     /// The exact Accept / Content-Type value for a profile. The plain media type
@@ -52,6 +63,9 @@ public static class Profiles
         Profile.TextDictionaryZstd => MediaType + ";profile=sdmx-text-dict-zstd",
         Profile.WideDictionaryZstd => MediaType + ";profile=sdmx-wide-dict-zstd",
         Profile.TextWideDictionaryZstd => MediaType + ";profile=sdmx-text-wide-dict-zstd",
+        Profile.Float64 => MediaType + ";profile=sdmx-float64",
+        Profile.Float64DictionaryZstd => MediaType + ";profile=sdmx-float64-dict-zstd",
+        Profile.Float64WideDictionaryZstd => MediaType + ";profile=sdmx-float64-wide-dict-zstd",
         _ => throw new ArgumentOutOfRangeException(nameof(p))
     };
 }

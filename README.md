@@ -159,6 +159,9 @@ Profiles (`application/vnd.apache.arrow.stream` with an optional `profile` param
 | `sdmx-text-dict-zstd` | UTF-8 (published text) | Zstandard | dictionary, 1 to 128 codes |
 | `sdmx-wide-dict-zstd` | decimal128(28,10) | Zstandard | dictionary, up to 1,048,576 codes (Int8/Int16/Int32 indices) |
 | `sdmx-text-wide-dict-zstd` | UTF-8 (published text) | Zstandard | dictionary, up to 1,048,576 codes |
+| `sdmx-float64` | float64 | none | UTF-8 |
+| `sdmx-float64-dict-zstd` | float64 | Zstandard | dictionary, 1 to 128 codes |
+| `sdmx-float64-wide-dict-zstd` | float64 | Zstandard | dictionary, up to 1,048,576 codes |
 
 Through the SDMX 3.0 API the same structures give the same stream: the
 unfiltered fixtures returned byte-identical Arrow responses for every profile
@@ -168,7 +171,10 @@ counterparts; only codelists over 128 codes change from text to a dictionary
 (lab: a 140-code area column, 250,000 rows, 2.08 MB → 1.43 MB).
 
 Values that do not fit decimal(28,10) are refused by the decimal profiles,
-never rounded; the text profiles keep the published value. In the 128-code
+never rounded. Many services store the measure as a double and publish up to
+15 significant digits (for example `12.3456789012345`); such values need the
+float64 profiles, which accept a value only when the float64 denotes exactly
+the published number. The text profiles keep the published value as sent. In the 128-code
 profiles, larger codelists are sent as text.
 The [draft flat v1 wire specification](doc/spec/SDMX-ARROW-FLAT-V1.md) is
 the normative description.
