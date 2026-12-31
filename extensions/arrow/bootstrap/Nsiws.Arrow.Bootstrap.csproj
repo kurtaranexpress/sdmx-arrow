@@ -8,5 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Estat.SdmxSource.Extension" />
+    <!-- IConfiguration comes from the host's ASP.NET Core shared framework; nothing is copied. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 </Project>

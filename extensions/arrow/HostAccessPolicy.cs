@@ -5,6 +5,7 @@
 // There is no access-control override in the release candidate.
 using System.Xml.Linq;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration.Json;
 
 namespace Nsiws.Arrow;
 
@@ -44,7 +45,7 @@ internal sealed record HostSettings(IConfiguration Configuration, IReadOnlyDicti
         }
     }
 
-    public static HostSettings LoadFromRunningHost()
+    public static HostSettings LoadFromRunningHost(IConfiguration running)
     {
         try
         {
@@ -63,12 +64,33 @@ internal sealed record HostSettings(IConfiguration Configuration, IReadOnlyDicti
             if (args.Any(arg => arg.StartsWith("--environment", StringComparison.OrdinalIgnoreCase) ||
                              arg.StartsWith("/environment", StringComparison.OrdinalIgnoreCase)))
                 throw new InvalidDataException("Host environment override unqualified.");
-            return Load(AppContext.BaseDirectory, appConfig, args, environment);
+            return Load(AppContext.BaseDirectory, appConfig, args, environment)
+                .InUse(running, System.Configuration.ConfigurationManager.AppSettings[HostAccessPolicy.PolicyModuleKey]);
         }
         catch (Exception e)
         {
             return new HostSettings(new ConfigurationBuilder().Build(), new Dictionary<string, string>(), e.GetType().Name);
         }
+    }
+
+    /// <summary>
+    /// The files can be newer than what the host runs with: the decision is made
+    /// at the first data request, and the host sets up its access controls once,
+    /// at start-up. A control that still runs must keep Arrow closed, whatever
+    /// the files say by now. The host reloads appsettings files while it runs,
+    /// so a value from there does not tell how it was started.
+    /// </summary>
+    internal HostSettings InUse(IConfiguration running, string? runningPolicyModule)
+    {
+        if (LoadError != null)
+            return this;
+        if (running is IConfigurationRoot root &&
+            root.Providers.LastOrDefault(p => p.TryGet(HostAccessPolicy.AuthorizationKey, out _))
+                is JsonConfigurationProvider { Source.ReloadOnChange: true })
+            return this with { LoadError = "authorization-enabled-in-reloaded-file" };
+        return AppSettings.GetValueOrDefault(HostAccessPolicy.PolicyModuleKey) == runningPolicyModule
+            && new[] { HostAccessPolicy.AuthorizationKey, HostAccessPolicy.PublicDataOnlyKey }.All(key => Configuration[key] == running[key])
+                ? this : this with { LoadError = "changed-since-start-restart-host" };
     }
 
     /// <summary>
@@ -136,26 +158,36 @@ internal static class HostAccessPolicy
     // Explicit operator assertion: all mapped data, including unused codes in
     // dictionaries, are already public. Not an authentication bypass or ACL.
     internal const string PublicDataOnlyKey = "arrowExtension:publicDataOnly";
+    internal const string AuthorizationKey = "authorization:enabled";
+    internal const string PolicyModuleKey = "estat.sri.ws.policymodule";
 
-    private static readonly Lazy<HostAccessDecision> Current = new(() =>
+    private static readonly Lock Gate = new();
+    private static HostAccessDecision? current;
+
+    /// <summary>Decided once, at the first data request, and kept until the host restarts.</summary>
+    public static HostAccessDecision Decide(IConfiguration running)
     {
-        var decision = Evaluate(HostSettings.LoadFromRunningHost());
-        Console.WriteLine($"ARROW_EXTENSION access_policy={(decision.ArrowAllowed ? "offered" : "not-offered")} reason={decision.Reason}");
-        return decision;
-    });
-
-    public static HostAccessDecision Decision => Current.Value;
+        lock (Gate)
+        {
+            if (current == null)
+            {
+                current = Evaluate(HostSettings.LoadFromRunningHost(running));
+                Console.WriteLine($"ARROW_EXTENSION access_policy={(current.ArrowAllowed ? "offered" : "not-offered")} reason={current.Reason}");
+            }
+            return current;
+        }
+    }
 
     internal static HostAccessDecision Evaluate(HostSettings settings)
     {
         if (settings.LoadError != null)
             return new(false, "host-settings-unreadable:" + settings.LoadError);
 
-        var authorization = settings.Configuration["authorization:enabled"];
+        var authorization = settings.Configuration[AuthorizationKey];
         if (!bool.TryParse(authorization?.Trim(), out var rulesEnabled))
             return new(false, authorization == null ? "authorization-enabled-missing" : "authorization-enabled-unparsable");
 
-        if (!settings.AppSettings.TryGetValue("estat.sri.ws.policymodule", out var policy))
+        if (!settings.AppSettings.TryGetValue(PolicyModuleKey, out var policy))
             return new(false, "policy-module-missing");
         if (!bool.TryParse(policy.Trim(), out var policyEnabled))
             return new(false, "policy-module-unparsable");

@@ -11,10 +11,13 @@
 //      (see ArrowWriter). Retrieval, mapping and permissions stay with the host.
 // Requests that cannot be served exactly get no Arrow format at all, so the
 // host answers with its usual 406 instead of a partial stream.
+using Microsoft.Extensions.Configuration;
+using System.Net;
 using System.Net.Mime;
 using System.Text;
 using System.Xml;
 using Nsiws.Arrow.Core;
+using Estat.Sdmxsource.Extension.Extension;
 using Estat.Sdmxsource.Extension.Factory;
 using Estat.Sdmxsource.Extension.Model;
 using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -175,7 +178,8 @@ public sealed class ArrowFormatFactory : IDataWriterPluginContract
 {
     private readonly Func<HostAccessDecision> access;
 
-    public ArrowFormatFactory() : this(() => HostAccessPolicy.Decision) { }
+    /// <param name="running">The configuration the host was started with.</param>
+    public ArrowFormatFactory(IConfiguration running) : this(() => HostAccessPolicy.Decide(running)) { }
 
     /// <summary>Test seam: supplies the access decision instead of reading host settings.</summary>
     internal ArrowFormatFactory(Func<HostAccessDecision> access) => this.access = access;
@@ -202,11 +206,30 @@ public sealed class ArrowFormatFactory : IDataWriterPluginContract
 
         // One response per profile. The format, and its codelists, are only
         // built if the host selects that profile for this request.
-        foreach (var profile in Enum.GetValues<Profile>())
+        foreach (var profile in OfferedProfiles(request.Headers))
             yield return new RestResponse<IDataFormat>(
                 new Lazy<IDataFormat>(() => new ArrowFormat(profile, layout, Profiles.UsesDictionary(profile) ?
                     CodebookLoader.Load(q.DataStructure, request.RetrievalManager, Profiles.UsesWideDictionary(profile)) : new Dictionary<string, Codebook>())),
                 new ResponseContentHeader(new ContentType(Profiles.Mime(profile)), new Lazy<string>(() => null!)));
+    }
+
+    /// <summary>
+    /// Every profile, except when the request names the plain media type: then
+    /// the uncompressed decimal profile and those the request names as well.
+    /// </summary>
+    /// <remarks>
+    /// To the host a type without a profile matches every profile equally. It
+    /// takes the first of equal matches, and which one is first depends on the
+    /// order in which it loaded the plug-ins. The plain type means one profile.
+    /// </remarks>
+    private static IEnumerable<Profile> OfferedProfiles(WebHeaderCollection headers)
+    {
+        var asked = headers.GetAcceptHeaderContentTypes()
+            .Where(type => string.Equals(type.MediaType, Profiles.MediaType, StringComparison.OrdinalIgnoreCase))
+            .Select(type => type.Parameters["profile"]).ToArray();
+        var all = Enum.GetValues<Profile>();
+        return !asked.Contains(null) ? all : all.Where(profile => profile == Profile.Decimal ||
+            asked.Contains(new ContentType(Profiles.Mime(profile)).Parameters["profile"], StringComparer.OrdinalIgnoreCase));
     }
 
     /// <summary>SOAP is not supported.</summary>

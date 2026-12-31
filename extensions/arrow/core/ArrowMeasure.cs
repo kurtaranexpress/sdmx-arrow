@@ -125,6 +125,11 @@ public readonly struct ArrowMeasure
             frac = frac[..^1];
         if (integer.Length > 18 || frac.Length > 10)
             return false;
-        return decimal.TryParse(value, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out result);
+        if (!decimal.TryParse(value, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out result))
+            return false;
+        // Only zeros can stand beyond the tenth decimal here. The Arrow builder
+        // refuses them all the same, so take them off.
+        result = decimal.Round(result, 10);
+        return true;
     }
 }

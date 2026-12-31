@@ -219,7 +219,8 @@ Notes:
 - **Series state.** Series dimensions and series attributes stay in the row
   buffer for every observation of the series; observation attributes are
   cleared for each observation, so a missing value is never carried over.
-- **Batches.** The encoder writes a record batch every 32,768 rows and the last,
+- **Batches.** The encoder writes a record batch every 32,768 rows, or earlier
+  when the batch holds 16 million characters of plain text, and the last,
   shorter batch in `Complete`. The client can use each batch as it arrives.
 
 ## 4. Components
@@ -232,6 +233,9 @@ Entry point discovered by the host as an `IDataWriterPluginContract`.
   so the host answers an Arrow-only request with its usual 406.
 - Offers nothing for history or as-of queries, or a dimension at observation
   other than `TIME_PERIOD`.
+- `detail=serieskeysonly` and `detail=nodata` give a complete stream without
+  rows: the host sends series without observations, and a row is an
+  observation. The host's SDMX-CSV has only its header line there.
 - Uses `LayoutResolver` to check the DSD; offers nothing outside v1.
 - Otherwise offers the five profiles. SOAP returns no format.
 
@@ -329,7 +333,7 @@ Summary of the [specification](spec/SDMX-ARROW-FLAT-V1.md):
 | Rows | one row per observation, in host order; series values repeated per row |
 | Nulls | a missing attribute is null; an empty coded attribute becomes null; an empty non-coded attribute stays an empty string |
 | Schema metadata | `sdmx.dataflow`, `sdmx.dsd` (URNs), `sdmx.layout` = `sdmx-flat-v1`, `sdmx.series_attributes`, `sdmx.observation_attributes` (JSON arrays), `sdmx.arrow.profile`; when used: `sdmx.dataset_attributes`, `sdmx.groups`, `sdmx.dimension_at_observation`, `sdmx.arrow.dictionary_policy` = `wide-v2` |
-| Batches | up to 32,768 rows (an implementation default, not a contract) |
+| Batches | up to 32,768 rows, fewer when the text is long (an implementation default, not a contract) |
 | Completion | explicit end-of-stream marker `FF FF FF FF 00 00 00 00` only after success |
 
 Labels and structure artefacts are not embedded; clients read them from the
@@ -350,6 +354,10 @@ column's dictionary, and clients must not infer sort order from them.
 | `…;profile=sdmx-float64` | float64 | none | no | services that store the measure as a double (up to 15 significant digits) |
 | `…;profile=sdmx-float64-dict-zstd` | float64 | Zstandard | yes | as above, compact |
 | `…;profile=sdmx-float64-wide-dict-zstd` | float64 | Zstandard | wide | as above, large code lists |
+
+The plain type means the first row only. To the host it matches every row
+equally, so `ArrowFormatFactory` then offers just that profile and any profile
+the request names as well.
 
 IPC compression is inside the stream and independent of HTTP
 `Content-Encoding`. A request whose Accept header lists only Arrow types
@@ -380,21 +388,24 @@ marker; the examples in this repository check the last eight bytes explicitly.
 
 ## 8. Deployment gate
 
-Arrow is disabled by default. At start-up the adapter offers Arrow only if all
-of the following hold in the effective host configuration:
+Arrow is disabled by default. The adapter decides once, at the first data
+request after a start, and offers Arrow only if all of the following hold in the
+effective host configuration:
 
 | Setting | Where | Required value |
 |---|---|---|
 | `arrowExtension:publicDataOnly` | host JSON configuration or environment | `true` |
-| `authorization:enabled` | host JSON configuration or environment | `false`, explicitly |
+| `authorization:enabled` | `config/*.json` or environment, not `appsettings.json` | `false`, explicitly |
 | `estat.sri.ws.policymodule` | `config/app.config` appSettings | `false`, explicitly |
 
-Decision reasons logged at start-up:
+Decision reasons, logged with the decision:
 
 | Reason | Meaning |
 |---|---|
 | `confirmed-public-data-only` | Arrow offered |
 | `host-settings-unreadable:<error>` | settings could not be read safely |
+| `host-settings-unreadable:changed-since-start-restart-host` | a file differs from what the host was started with |
+| `host-settings-unreadable:authorization-enabled-in-reloaded-file` | the flag stands in `appsettings.json`, which the host reloads |
 | `authorization-enabled-missing` / `-unparsable` | rule authorization flag absent or invalid |
 | `policy-module-missing` / `-unparsable` | policy module flag absent or invalid |
 | `rule-authorization`, `policy-module` | an access control is enabled |
@@ -419,7 +430,9 @@ builds and installs it:
   (those must be shared with the host), and records SHA-256 digests of the
   stock baseline and the payload.
 - `install` verifies the stock runtime against the recorded baseline (every
-  binary, by digest) and refuses anything else, verifies every payload digest,
+  binary, by digest; for the 22 compiled from the NSIWS source also by a
+  fingerprint of names, references, constants and code, so that another build
+  of the same source is accepted) and refuses anything else, verifies every payload digest,
   then copies the stock runtime to a new, separate directory and adds the
   overlay there, using an atomic rename. The stock directory is never modified.
 - Rollback is switching the service back to the untouched stock directory.

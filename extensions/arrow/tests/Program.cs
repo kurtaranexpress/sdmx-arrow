@@ -1,11 +1,26 @@
 // Direct writer callbacks, independent of the SQL fixture and HTTP host.
+using System.Net;
+using System.Net.Mime;
 using System.Reflection;
+using System.Xml;
 using Apache.Arrow;
 using Microsoft.Extensions.Configuration;
 using Apache.Arrow.Ipc;
+using Estat.Sdmxsource.Extension.Builder;
+using Estat.Sdmxsource.Extension.Factory;
+using Estat.Sdmxsource.Extension.Manager;
+using Estat.Sdmxsource.Extension.Model;
 using Nsiws.Arrow;
 using Nsiws.Arrow.Core;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
 const string Flow = "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=LITE_TEST:DF(1.0)";
 const string Dsd = "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=LITE_TEST:DSD(1.0)";
@@ -392,6 +407,40 @@ foreach (string scenario in new[] { "missing", "unknown", "duplicate-observation
 }
 Console.WriteLine("ARROW_WRITER_TEST no-time-flat passed");
 
+// Without a time dimension the host sends an attribute of some dimensions after
+// every observation. A database null in the measure arrives as an empty text.
+var flatSeriesLayout = new Layout(Flow, Dsd, ["REF_AREA", "REF_DATE"], [], [], ["UNIT_MULT"], ["STATUS"], ["UNIT_MULT", "STATUS"], [], "AllDimensions");
+foreach (var profile in Enum.GetValues<Profile>())
+{
+    using var stream = new MemoryStream();
+    using var writer = new ArrowWriter(stream, new ArrowFormat(profile, flatSeriesLayout, new Dictionary<string, Codebook>()));
+    writer.StartDataset(flow, dsd, null!);
+    writer.StartSeries();
+    writer.WriteSeriesKeyValue("REF_AREA", "A");
+    writer.WriteObservation("REF_DATE", "2020", "1.25");
+    writer.WriteAttributeValue("UNIT_MULT", "3");
+    writer.WriteAttributeValue("STATUS", "P");
+    writer.WriteObservation("REF_DATE", "2021", "");
+    writer.WriteAttributeValue("UNIT_MULT", "6");
+    writer.Close();
+    using var reader = new ArrowStreamReader(stream.ToArray().AsMemory(), new Apache.Arrow.Compression.CompressionCodecFactory());
+    using var batch = reader.ReadNextRecordBatch();
+    var multiplier = (StringArray)batch!.Column(3);
+    var status = (StringArray)batch.Column(4);
+    Check(batch.Length == 2 && multiplier.GetString(0) == "3" && multiplier.GetString(1) == "6" &&
+        status.GetString(0) == "P" && status.IsNull(1), "Flat attribute of some dimensions");
+    Check(Profiles.IsText(profile) ? ((StringArray)batch.Column(2)).GetString(1) == "" : batch.Column(2).IsNull(1), "Database null");
+}
+{
+    using var stream = new MemoryStream();
+    using var writer = new ArrowWriter(stream, new ArrowFormat(Profile.Text, flatSeriesLayout, new Dictionary<string, Codebook>()));
+    writer.StartDataset(flow, dsd, null!);
+    Throws<NotSupportedException>(() => writer.WriteAttributeValue("UNIT_MULT", "3"));
+    try { writer.Close(); Check(false, "Refused stream was closed"); }
+    catch (NotSupportedException e) { Check(e.Message.EndsWith("First refusal: Attribute is not declared at this level."), "The reason is lost"); }
+}
+Console.WriteLine("ARROW_WRITER_TEST no-time-attributes-and-database-null passed");
+
 // A named observation axis other than time: TIME_PERIOD belongs to the
 // series key, and the implicit observation callback fills REF_AREA.
 var regroupedLayout = new Layout(Flow, Dsd, ["REF_AREA", "TIME_PERIOD", "INDICATOR"],
@@ -454,6 +503,25 @@ Console.WriteLine("ARROW_WRITER_TEST regrouped-axis passed");
     Check(both == new HostAccessDecision(false, "rule-authorization+policy-module"), "Both controls, no opt-in bypass");
     var broken = HostAccessPolicy.Evaluate(new HostSettings(new ConfigurationBuilder().Build(), new Dictionary<string, string>(), "IOException"));
     Check(!broken.ArrowAllowed && broken.Reason == "host-settings-unreadable:IOException", "Unreadable settings must hide Arrow");
+    // What the host was started with counts, not only what the files say by now.
+    var changed = new HostAccessDecision(false, "host-settings-unreadable:changed-since-start-restart-host");
+    IConfiguration Started(Dictionary<string, string?> json) => new ConfigurationBuilder().AddInMemoryCollection(json).Build();
+    HostAccessDecision Now(Dictionary<string, string?> started, string? policy) => HostAccessPolicy.Evaluate(Settings(openJson, openApp).InUse(Started(started), policy));
+    Check(Now(openJson, "false").ArrowAllowed, "The same settings in the files and in the host");
+    foreach (var policy in new[] { "true", null })
+        Check(Now(openJson, policy) == changed, "A policy module that still runs must hide Arrow");
+    Check(Now(new(openJson) { ["authorization:enabled"] = "true" }, "false") == changed, "Rule authorization that still runs must hide Arrow");
+    Check(Now(new() { ["authorization:enabled"] = "false" }, "false") == changed, "A confirmation written after the start needs a restart");
+    var reloaded = Directory.CreateTempSubdirectory("arrow-policy-");
+    try
+    {
+        File.WriteAllText(Path.Combine(reloaded.FullName, "appsettings.json"), """{"authorization":{"enabled":"false"},"arrowExtension":{"publicDataOnly":"true"}}""");
+        IConfiguration From(bool reload) => new ConfigurationBuilder().AddJsonFile(Path.Combine(reloaded.FullName, "appsettings.json"), false, reload).Build();
+        HostAccessDecision With(IConfiguration running) => HostAccessPolicy.Evaluate(Settings(openJson, openApp).InUse(running, "false"));
+        Check(With(From(false)).ArrowAllowed, "A file read once");
+        Check(With(From(true)) == new HostAccessDecision(false, "host-settings-unreadable:authorization-enabled-in-reloaded-file"), "A reloaded file does not tell how the host was started");
+    }
+    finally { reloaded.Delete(true); }
     Console.WriteLine("ARROW_WRITER_TEST public-only-access-policy passed");
 }
 {
@@ -499,6 +567,67 @@ Console.WriteLine("ARROW_WRITER_TEST regrouped-axis passed");
         "Confirmed public host must advertise every profile");
     Console.WriteLine("ARROW_WRITER_TEST access-policy-factory passed");
 }
+{
+    // Negotiation through the host's own resolver. It keeps the first of equal
+    // matches, and before that it exchanges the first format of all with its
+    // default. The order of the plug-ins is the order the file system lists the
+    // DLLs in, so the answer must be the same wherever Arrow stands.
+    const string arrow = Profiles.MediaType;
+    var dataStructure = NegotiationStructure();
+    var dataflow = new DataflowMutableCore { AgencyId = "LITE_TEST", Id = "DF", Version = "1.0", DataStructureRef = dataStructure.AsReference };
+    dataflow.AddName("en", "Fictional");
+    var query = DispatchProxy.Create<IDataQuery, QueryProxy>();
+    ((QueryProxy)(object)query).Dataflow = dataflow.ImmutableInstance;
+    ((QueryProxy)(object)query).DataStructure = dataStructure;
+    var arrowFormats = new ArrowFormatFactory(() => new HostAccessDecision(true, "confirmed-public-data-only"));
+    IDataWriterPluginContract stockXml = new FixedFormats("application/vnd.sdmx.genericdata+xml;version=2.1");
+    IDataWriterPluginContract stockJson = new FixedFormats("application/vnd.sdmx.data+json;version=1.0", "application/vnd.sdmx.data+json;version=2.0");
+    IDataWriterPluginContract[][] orders =
+    [
+        [arrowFormats, stockXml, stockJson], [stockXml, stockJson, arrowFormats],
+        [stockJson, arrowFormats, stockXml], [stockXml, arrowFormats, stockJson],
+    ];
+    (string Accept, string Expected)[] cases =
+    [
+        (arrow, arrow),
+        (arrow + ";profile=none", arrow),
+        (arrow + ", application/vnd.sdmx.data+json;version=2.0;q=0.5", arrow),
+        (arrow + ";q=0.5, " + arrow + ";profile=sdmx-dict-zstd", arrow + ";profile=sdmx-dict-zstd"),
+        (arrow + ", " + arrow + ";profile=sdmx-zstd;q=0.5", arrow),
+        .. Enum.GetValues<Profile>().Select(p => (Profiles.Mime(p), Profiles.Mime(p))),
+        ("application/vnd.sdmx.data+json;version=2.0", "application/vnd.sdmx.data+json;version=2.0"),
+    ];
+    foreach (var version in new[] { RestApiVersion.V1, RestApiVersion.V2 })
+    {
+        for (int order = 0; order < orders.Length; order++)
+        {
+            var resolver = new FormatResolverManager([], orders[order], new SortedAcceptHeadersBuilder());
+            string Negotiate(string accept) => resolver.GetDataFormat(new WebHeaderCollection { { HttpRequestHeader.Accept, accept } },
+                DispatchProxy.Create<ISdmxObjectRetrievalManager, CodelistProxy>(), query, version).ResponseContentHeader.MediaType.ToString().Replace("; ", ";");
+            foreach (var (accept, expected) in cases)
+            {
+                var actual = Negotiate(accept);
+                Check(actual == expected, $"REST {version}, plug-in order {order}: Accept '{accept}' was answered with '{actual}'");
+            }
+            var any = Negotiate("*/*");
+            Check(!any.StartsWith(arrow, StringComparison.Ordinal), $"REST {version}, plug-in order {order}: Arrow must stay opt-in, not '{any}'");
+        }
+    }
+    Console.WriteLine("ARROW_WRITER_TEST negotiation-independent-of-plugin-order passed");
+}
+
+static IDataStructureObject NegotiationStructure()
+{
+    var concept = new StructureReferenceImpl("LITE_TEST", "CS", "1.0", SdmxStructureEnumType.Concept, "C");
+    var result = new DataStructureMutableCore { AgencyId = "LITE_TEST", Id = "DSD", Version = "1.0" };
+    result.AddName("en", "Fictional");
+    result.AddDimension(new DimensionMutableCore { Id = "REF_AREA", ConceptRef = concept });
+    result.AddDimension(new DimensionMutableCore { Id = "TIME_PERIOD", ConceptRef = concept, TimeDimension = true });
+    result.AddPrimaryMeasure(concept);
+    var status = new AttributeMutableCore { Id = "OBS_STATUS", ConceptRef = concept, AttachmentLevel = AttributeAttachmentLevel.Observation, Usage = UsageType.Optional, PrimaryMeasureReference = "OBS_VALUE" };
+    result.AddAttribute(status);
+    return result.ImmutableInstance;
+}
 
 public class UrnProxy : DispatchProxy
 {
@@ -513,3 +642,31 @@ public class ThrowingProxy : DispatchProxy
 }
 
 
+
+/// <summary>A data query of which negotiation reads the structure and nothing else.</summary>
+public class QueryProxy : DispatchProxy
+{
+    public IDataflowObject Dataflow { get; set; } = null!;
+    public IDataStructureObject DataStructure { get; set; } = null!;
+    protected override object? Invoke(MethodInfo? method, object?[]? args) => method?.Name switch
+    {
+        "get_Dataflow" => Dataflow,
+        "get_DataStructure" => DataStructure,
+        "get_IncludeHistory" => false,
+        "get_AsOfDate" or "get_DimensionAtObservation" => null,
+        _ => throw new NotSupportedException(method?.Name),
+    };
+}
+
+/// <summary>The fixture has no coded component, so no codelist may be asked for.</summary>
+public class CodelistProxy : ThrowingProxy;
+
+/// <summary>Stands for a stock plug-in: offers the given media types.</summary>
+public sealed class FixedFormats(params string[] mediaTypes) : IDataWriterPluginContract
+{
+    public IEnumerable<string> GetAvailableDataFormats() => mediaTypes;
+    public IEnumerable<IRestResponse<IDataFormat>> GetDataFormats(IRestDataRequest request) => mediaTypes.Select(type =>
+        new RestResponse<IDataFormat>(new Lazy<IDataFormat>(() => new ArrowFormat(Profile.Decimal, new Layout("f", "d", ["A", "TIME_PERIOD"], [], [], [], new HashSet<string>()), new Dictionary<string, Codebook>())),
+            new ResponseContentHeader(new ContentType(type), new Lazy<string>(() => null!))));
+    public IDataFormat GetDataFormat(ISoapRequest<DataType> request, XmlWriter writer) => null!;
+}

@@ -82,6 +82,25 @@ using (var stream = new MemoryStream())
     Check(stream.Length == size && !stream.ToArray().AsSpan().EndsWith(eos) && stream.CanWrite,
           "Core falsely completed an aborted stream");
 }
+// Zeros written beyond the tenth decimal do not change a number: a column
+// decimal(38,12) publishes 1.500000000000, which decimal(28,10) holds exactly.
+{
+    (string Written, decimal Number)[] values = [("1.500000000000", 1.5m), ("0.00000000010", 0.0000000001m), ("-2.00000000000", -2m),
+        ("123456789012345678.1234567891000000000000", 123456789012345678.1234567891m), ("0." + new string('0', 40), 0m), ("7", 7m)];
+    using var stream = new MemoryStream();
+    using (var encoder = new ArrowEncoder(stream, Profile.Decimal, layout, new Dictionary<string, Codebook>()))
+    {
+        encoder.Begin();
+        foreach (var (written, _) in values)
+            encoder.AppendRow(["A", "2020-01"], encoder.PrepareMeasure(written), [null, null]);
+        encoder.Complete();
+    }
+    using var reader = new ArrowStreamReader(stream.ToArray().AsMemory(), new CompressionCodecFactory());
+    using var batch = reader.ReadNextRecordBatch();
+    for (int i = 0; i < values.Length; i++)
+        Check(((Decimal128Array)batch!.Column(2)).GetValue(i) == values[i].Number, $"Decimal value changed: {values[i].Written}");
+}
+Console.WriteLine("ARROW_CORE_TEST zeros beyond the scale passed");
 Console.WriteLine("ARROW_CORE_TEST independent dependency, immutable layout, roundtrip, batch boundary, abort passed");
 
 // ---- Float64 profiles: hosts that store the measure as a double ----
@@ -232,6 +251,22 @@ Throws<ArgumentException>(()=>Codebook.ForWideProfile(["A","A"]));
 Check(Profiles.Mime(Profile.WideDictionaryZstd).EndsWith(";profile=sdmx-wide-dict-zstd") &&
       Profiles.Mime(Profile.TextWideDictionaryZstd).EndsWith(";profile=sdmx-text-wide-dict-zstd") &&
       Profiles.Mime(Profile.DictionaryZstd).EndsWith(";profile=sdmx-dict-zstd"),"Profile media types");
+{
+    // A long note on a series or a dataset stands on every row; memory must not follow its length.
+    string note=new('n',4000); var notes=Enumerable.Range(0,8).Select(i=>"NOTE_"+i).ToArray();
+    using var stream=new MemoryStream(); int rows=10_000;
+    using(var encoder=new ArrowEncoder(stream,Profile.Zstd,new Layout(flow,dsd,["REF_AREA","TIME_PERIOD"],notes,[],notes,[]),new Dictionary<string,Codebook>()))
+    {
+        encoder.Begin(); var values=notes.Select(_=>(string?)note).ToArray();
+        for(int i=0;i<rows;i++) encoder.AppendRow(["A",i.ToString()],encoder.PrepareMeasure("1"),values);
+        encoder.Complete();
+    }
+    stream.Position=0; using var reader=new ArrowStreamReader(stream,new CompressionCodecFactory()); int seen=0,largest=0;
+    while(reader.ReadNextRecordBatch() is { } batch)
+        using(batch) { seen+=batch.Length; largest=Math.Max(largest,batch.Length); Check(((StringArray)batch.Column(5)).GetString(batch.Length-1)==note,"Long note"); }
+    Check(seen==rows && largest is > 500 and < 550,$"Batches of long text: {seen} rows, at most {largest}");
+    Console.WriteLine("ARROW_CORE_TEST batches of long text are smaller passed");
+}
 Console.WriteLine("ARROW_CORE_TEST wide budget, invalid codelists, policy mismatch, unknown code, media types passed");
 
 // Size/CPU comparison: a 5,000-code dimension under v1 (UTF-8 fallback) vs wide (Int16).

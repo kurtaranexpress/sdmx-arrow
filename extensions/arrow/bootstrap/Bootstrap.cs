@@ -11,6 +11,7 @@ using Org.Sdmxsource.Sdmx.Api.Factory;
 using Org.Sdmxsource.Sdmx.Api.Model.Data;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Util;
+using Microsoft.Extensions.Configuration;
 
 namespace Nsiws.Arrow.Bootstrap;
 
@@ -52,15 +53,16 @@ internal static class Implementation
         return context.LoadImplementation();
     });
 
-    internal static T Create<T>(string className) where T : class =>
-        (T)(Activator.CreateInstance(Module.Value.GetType("Nsiws.Arrow." + className, throwOnError: true)!)
+    internal static T Create<T>(string className, params object[] arguments) where T : class =>
+        (T)(Activator.CreateInstance(Module.Value.GetType("Nsiws.Arrow." + className, throwOnError: true)!, arguments)
             ?? throw new InvalidOperationException("Arrow factory unavailable."));
 }
 
-public sealed class IsolatedArrowFormatFactory : IDataWriterPluginContract
+/// <param name="configuration">The host's own configuration, supplied by its container.</param>
+public sealed class IsolatedArrowFormatFactory(IConfiguration configuration) : IDataWriterPluginContract
 {
     private readonly Lazy<IDataWriterPluginContract> inner =
-        new(() => Implementation.Create<IDataWriterPluginContract>("ArrowFormatFactory"));
+        new(() => Implementation.Create<IDataWriterPluginContract>("ArrowFormatFactory", configuration));
 
     public IEnumerable<string> GetAvailableDataFormats() => inner.Value.GetAvailableDataFormats();
     public IEnumerable<IRestResponse<IDataFormat>> GetDataFormats(IRestDataRequest request) =>

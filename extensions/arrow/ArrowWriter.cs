@@ -99,6 +99,7 @@ internal sealed class ArrowWriter : IDataWriterEngine
     }
 
     private int seriesDimensionCount;
+    private readonly bool emptyIsNull;
     private ArrowMeasure measure;
 
     // started: dataset open; inSeries: series key being written or written;
@@ -111,15 +112,20 @@ internal sealed class ArrowWriter : IDataWriterEngine
     {
         this.format = format;
         layout = format.Layout;
+        emptyIsNull = !Profiles.IsText(format.Profile);
 
         // Map callback IDs directly to the physical row slots once per request.
         var dimensionPositions = Slots(layout.Dimensions);
         var attributePositions = Slots(layout.Attributes);
         dimSlots = layout.SeriesDimensions.ToDictionary(id => id, id => dimensionPositions[id], StringComparer.Ordinal);
         datasetSlots = layout.DatasetAttributes.ToDictionary(id => id, id => attributePositions[id], StringComparer.Ordinal);
-        seriesSlots = layout.SeriesAttributes.ToDictionary(id => id, id => attributePositions[id], StringComparer.Ordinal);
-        obsSlots = layout.ObservationAttributes.ToDictionary(id => id, id => attributePositions[id], StringComparer.Ordinal);
-        fixedObservationSlot = layout.DimensionAtObservation == "AllDimensions" ? -1 : dimensionPositions[layout.DimensionAtObservation];
+        // Without a fixed observation dimension the host writes the attributes that
+        // depend on some of the dimensions after every observation, like the others.
+        bool flat = layout.DimensionAtObservation == "AllDimensions";
+        seriesSlots = (flat ? [] : layout.SeriesAttributes).ToDictionary(id => id, id => attributePositions[id], StringComparer.Ordinal);
+        obsSlots = (flat ? layout.SeriesAttributes.Concat(layout.ObservationAttributes) : layout.ObservationAttributes)
+            .ToDictionary(id => id, id => attributePositions[id], StringComparer.Ordinal);
+        fixedObservationSlot = flat ? -1 : dimensionPositions[layout.DimensionAtObservation];
         observationPositions = obsSlots.Values.ToArray();
         groups = layout.Groups.ToDictionary(g => g.Id, g => new GroupState(g, dimensionPositions, attributePositions), StringComparer.Ordinal);
         seriesResetPositions = seriesSlots.Values.Concat(observationPositions)
@@ -131,6 +137,9 @@ internal sealed class ArrowWriter : IDataWriterEngine
         encoder = new ArrowEncoder(stream, format.Profile, layout, format.Books);
     }
 
+    /// <summary>The first refused callback, for the host's log: the host drops that exception and reports only the one of Close. Never a value.</summary>
+    private string? failure;
+
     /// <summary>Fails the writer and aborts the encoder, so no end-of-stream marker is written.</summary>
     private void Fail() { failed = true; encoder.Abort(); }
 
@@ -139,6 +148,7 @@ internal sealed class ArrowWriter : IDataWriterEngine
     {
         if (!ok || failed || closed || disposed)
         {
+            failure ??= message;
             Fail();
             throw new NotSupportedException(message);
         }
@@ -241,7 +251,9 @@ internal sealed class ArrowWriter : IDataWriterEngine
             CopyGroupAttributes();
         try
         {
-            measure = encoder.PrepareMeasure(obsValue);
+            // The host hands over a database null as an empty text. No number is
+            // written so, hence it can only mean "no value" in a numeric column.
+            measure = encoder.PrepareMeasure(emptyIsNull && obsValue?.Length == 0 ? null : obsValue);
         }
         catch
         {
@@ -307,7 +319,7 @@ internal sealed class ArrowWriter : IDataWriterEngine
     {
         if (closed)
             return;
-        Require(footer == null || footer.Length == 0, "Incomplete/error stream.");
+        Require(footer == null || footer.Length == 0, failure == null ? "Incomplete/error stream." : "Incomplete/error stream. First refusal: " + failure);
         if (!started)
         {
             closed = true;

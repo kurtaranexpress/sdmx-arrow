@@ -122,7 +122,9 @@ non-finite token, or silently rounded value is allowed. A lexical spelling
 may change in a decimal representation; its numeric value must not.
 A null measure remains null; an empty non-null lexical measure is not a
 valid decimal. A producer must reject a non-representable value instead of
-coercing it to zero, null, double or rounded decimal.
+coercing it to zero, null, double or rounded decimal. The NSIWS plug-in
+receives a database null as an empty text and hands it on as a null measure
+in the decimal and float64 profiles; the text profiles keep the empty text.
 
 Text profiles preserve the original non-null lexical measure, including
 empty strings, exponent tokens and non-numeric text; null is distinct.
@@ -193,7 +195,8 @@ Only a separate already-public deployment is supported. Never disable existing
 access controls to install the extension, and never point it at protected or
 unreleased observations, private structures, preview stores or per-user views.
 The confirmation is an operator assertion, not a check of publication rules.
-Restart the host after any configuration changes; the decision is made at startup.
+Restart the host after any configuration changes; the decision is made once, at the first
+data request, and a file changed since the start keeps Arrow closed.
 No protected-data role, embargo, grant/revoke, or cross-user cache isolation is
 qualified. The v1 adapter introduces no cross-request codelist cache.
 

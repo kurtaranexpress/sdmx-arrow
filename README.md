@@ -103,16 +103,19 @@ back means starting the stock service again.
 
 1. **Check the scope.** Version 0.1 is only for installations that serve
    published, public data ([why](#scope-of-version-01-public-data-only)).
-2. **Download the package** for your platform (Linux, Kubernetes or Windows
-   IIS) from the [Releases page](../../releases) and check its SHA-256.
+2. **Download the package** and `overlay.py` from the
+   [Releases page](../../releases) and check their SHA-256. There is one package
+   for all platforms. 0.1.2 was accepted on Linux and Kubernetes; Windows with
+   IIS was last accepted with 0.1.1.
 3. **Make the copy.** Stop the stock service, then:
 
    ```sh
-   python3 overlay.py install /path/to/stock overlay.zip /path/to/arrow-copy
+   python3 overlay.py install /path/to/stock sdmx-arrow-0.1.2-nsiws-10.16.0.zip /path/to/arrow-copy
    ```
 
-   The installer never writes into the stock directory and refuses host
-   binaries it does not recognise (exact NSIWS 10.16.0 only).
+   The installer never writes into the stock directory. It accepts stock
+   NSIWS 10.16.0, also when you compiled it yourself, and refuses any other
+   version and any host whose code was changed.
 4. **Confirm public data** in the copy's configuration, for example in a
    separate `config/arrow-public-data.json`:
 
@@ -121,10 +124,13 @@ back means starting the stock service again.
    ```
 
    `authorization:enabled` and `estat.sri.ws.policymodule` must already be
-   `false`. Do not switch off an access control to make Arrow work.
-5. **Start the copy** and look for
-   `ARROW_EXTENSION access_policy=offered` in the start-up log. Ask a known
-   query with `Accept: application/vnd.apache.arrow.stream;profile=sdmx-dict-zstd`.
+   `false`, and `authorization:enabled` must stand in `config/*.json` or the
+   environment, not in `appsettings.json`. Do not switch off an access control
+   to make Arrow work.
+5. **Start the copy** and ask a known query with
+   `Accept: application/vnd.apache.arrow.stream;profile=sdmx-dict-zstd`. After
+   the first data request the log says `ARROW_EXTENSION access_policy=offered`,
+   or why not.
    All other formats answer exactly as before.
 6. **Roll back** by stopping the copy and starting the stock service. There is
    nothing to undo in the database.
@@ -213,7 +219,7 @@ data, private structures, preview stores or user-specific views. The
 confirmation is an operator assertion, not a security classifier. Legacy
 authentication alone does not establish whether data is public. The normal
 host retrieval and login flow remains unchanged. Restart the host after
-configuration changes; the startup access decision is not hot-reloaded.
+configuration changes; the access decision is not hot-reloaded.
 
 Role, embargo, structural-confidentiality and cache isolation are not qualified
 for protected data. Version 0.1 dictionaries include unused codes. No
@@ -232,6 +238,7 @@ Installation and rollback steps are in the
 | [Acceptance record](doc/release/arrow-v0.1/ACCEPTANCE-2026-12-20.md) | Linux, IIS and Kubernetes acceptance, guard scenarios, release matrix |
 | [Re-acceptance after parity](doc/release/arrow-v0.1/REACCEPTANCE-PARITY-2026-12-20.md) | Same matrix on the parity code, wide dictionaries, unchanged speed and CPU ratios |
 | [0.1.1 acceptance](doc/release/arrow-v0.1/ACCEPTANCE-0.1.1-2026-12-24.md) | Float64 profiles; Linux, Kubernetes and IIS accepted again |
+| [0.1.2 acceptance](doc/release/arrow-v0.1/ACCEPTANCE-0.1.2-2026-12-31.md) | Fixes and the access gate; Linux and Kubernetes; Windows and IIS not run |
 | [Examples](examples/README.md) | Python and R readers, fictional sample stream |
 | [Measurement report](../../releases) | PDF on the Releases page: method, every measurement, use cases |
 | [Changelog](CHANGELOG.md) | What changed in each version |
@@ -277,12 +284,14 @@ extensions/arrow --verify-no-changes`). See [Contributing](CONTRIBUTING.md).
 
 ## Release status
 
-Version 0.1, December 2026. Accepted against exact stock NSIWS 10.16.0 on
+Version 0.1.2, January 2027. The first version was accepted against exact stock NSIWS 10.16.0 on
 Linux, Windows Server 2025 with IIS (SQL Server 2022) and Kubernetes, then
 re-accepted on the final code
 ([acceptance](doc/release/arrow-v0.1/ACCEPTANCE-2026-12-20.md),
 [re-acceptance](doc/release/arrow-v0.1/REACCEPTANCE-PARITY-2026-12-20.md)).
-Platform packages and their SHA-256 checksums are on the
+0.1.2 was accepted on Linux and Kubernetes only
+([record](doc/release/arrow-v0.1/ACCEPTANCE-0.1.2-2026-12-31.md)).
+Packages and their SHA-256 checksums are on the
 [Releases page](../../releases); changes are listed in the
 [changelog](CHANGELOG.md).
 

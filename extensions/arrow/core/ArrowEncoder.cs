@@ -38,6 +38,13 @@ public sealed class ArrowEncoder : IDisposable
     /// <summary>Rows per record batch; the last batch may be smaller.</summary>
     public const int BatchSize = 32768;
 
+    /// <summary>
+    /// Characters of plain text after which a batch ends early. A note on a
+    /// dataset or a series stands on every row, so rows alone do not limit the
+    /// memory. Ordinary rows stay far below it (512 characters a row).
+    /// </summary>
+    public const long BatchText = 16 * 1024 * 1024;
+
     private static readonly Decimal128Type DecimalType = new(28, 10);
 
     private readonly CompletionStream stream;
@@ -59,6 +66,7 @@ public sealed class ArrowEncoder : IDisposable
 
     private bool started, closed, failed, disposed;
     private int batchRows;
+    private long batchText;
 
     /// <summary>Record batches written so far.</summary>
     public int Batches { get; private set; }
@@ -80,10 +88,11 @@ public sealed class ArrowEncoder : IDisposable
         Int32Array.Builder indices32=new();
         public Column(Codebook? book) { this.book=book; wide=book?.IsWide==true; }
         public IArrowType Type=>book==null?StringType.Default:book.ArrowType;
-        public void Append(string? value)
+        /// <summary>Returns the characters of plain text it added; a code takes none.</summary>
+        public int Append(string? value)
         {
-            if(book==null) { if(value==null) strings.AppendNull(); else strings.Append(value); }
-            else if(!wide) { if(value==null) indices.AppendNull(); else indices.Append(book.Index(value)); }
+            if(book==null) { if(value==null) strings.AppendNull(); else strings.Append(value); return value?.Length??0; }
+            if(!wide) { if(value==null) indices.AppendNull(); else indices.Append(book.Index(value)); }
             else if(value==null)
             {
                 switch(book.Width)
@@ -103,6 +112,7 @@ public sealed class ArrowEncoder : IDisposable
                     default: indices32.Append(i); break;
                 }
             }
+            return 0;
         }
         public IArrowArray Build()
         {
@@ -257,7 +267,7 @@ public sealed class ArrowEncoder : IDisposable
             for (int i = 0; i < dimCols.Length; i++)
             {
                 Require(!string.IsNullOrEmpty(dimensions[i]), "Missing dimension.");
-                dimCols[i].Append(dimensions[i]);
+                batchText += dimCols[i].Append(dimensions[i]);
             }
 
             if (isText)
@@ -283,10 +293,11 @@ public sealed class ArrowEncoder : IDisposable
             }
 
             for (int i = 0; i < attrCols.Length; i++)
-                attrCols[i].Append(codedAttrs[i] && string.IsNullOrEmpty(attributes[i]) ? null : attributes[i]);
+                batchText += attrCols[i].Append(codedAttrs[i] && string.IsNullOrEmpty(attributes[i]) ? null : attributes[i]);
 
             Rows++;
-            if (++batchRows == BatchSize)
+            batchText += measure.Text?.Length ?? 0;
+            if (++batchRows == BatchSize || batchText >= BatchText)
                 Flush();
         }
         catch
@@ -308,6 +319,7 @@ public sealed class ArrowEncoder : IDisposable
         else
             numeric = new(DecimalType);
         batchRows = 0;
+        batchText = 0;
     }
 
     /// <summary>
