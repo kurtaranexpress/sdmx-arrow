@@ -37,8 +37,10 @@ arrives as 12550000000 without an error. In JavaScript ask for
 > `sdmx-zstd`, `sdmx-dict-zstd` and `sdmx-wide-dict-zstd` send the measure as a
 > decimal with at most 18 digits before and 10 after the point. They never round:
 > at the first value that does not fit, the stream stops. The client then sees
-> status 200 and a broken connection. **Do not use the rows that arrived before
-> that; ask again with a text profile.** Among nine public dataflows of the OECD
+> status 200 and, on many servers, a broken connection. **On IIS the answer looks
+> finished** (tried on Windows Server 2025 over HTTP/1.1), so always check the
+> [end marker](#quick-start-for-data-users). Do not use the rows that
+> arrived before the stop; ask again with a text profile. Among nine public dataflows of the OECD
 > and the IMF that we sent through the encoder, six had such a value; the
 > compressed text profile carried all nine. More under [profiles](#supported-scope-version-01).
 
