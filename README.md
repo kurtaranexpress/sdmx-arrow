@@ -141,8 +141,8 @@ back means starting the stock service again.
    published, public data ([why](#scope-of-version-01-public-data-only)).
 2. **Download the package** and `overlay.py` from the
    [Releases page](../../releases) and check their SHA-256. There is one package
-   for all platforms. 0.1.2 was accepted on Linux and Kubernetes; Windows with
-   IIS was last accepted with 0.1.1.
+   for all platforms. 0.1.2 was accepted on Linux and Kubernetes, and
+   on 1 January 2027 tried on Windows Server 2025 with IIS.
 3. **Make the copy.** Stop the stock service, then:
 
    ```sh
@@ -150,8 +150,11 @@ back means starting the stock service again.
    ```
 
    The installer never writes into the stock directory. It accepts stock
-   NSIWS 10.16.0, also when you compiled it yourself, and refuses any other
-   version and any host whose code was changed.
+   NSIWS 10.16.0, also when you compiled it yourself on Linux, and refuses any other
+   version and any host whose code was changed. **Known fault of 0.1.2:** it also
+   refuses a service compiled on Windows (`2 different: NSIWebServiceCore.deps.json,
+   NSIWebServiceCore.dll`). The same source compiled on Linux is accepted and runs
+   on Windows with IIS. This will be corrected in the next version.
 4. **Confirm public data** in the copy's configuration, for example in a
    separate `config/arrow-public-data.json`:
 
