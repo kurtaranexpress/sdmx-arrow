@@ -14,9 +14,9 @@
 </p>
 
 In our trial with 2 million observations, turning the received data into a table
-was about 10 times faster with Arrow than with CSV. With compression the
-response is smaller, and the server works less. In response time we saw no
-general advantage. The numbers and their limits are under [Why](#why).
+was about 10 times faster with Arrow than with CSV, and the server worked less.
+In response time and in size we saw no general advantage: the size depends on
+the compression. The numbers and their limits are under [Why](#why).
 
 SDMX Arrow is a plug-in for the NSI Web Service that answers one more media
 type, `application/vnd.apache.arrow.stream`. It uses the host's own query,
@@ -68,10 +68,14 @@ What we measured, 1 January 2027: the released 0.1.2 on a stock NSIWS 10.16.0,
   CSV reader, on one core. It is not the time of the whole request. The two
   tables differ a little: Arrow brings its types and codes, the CSV reader
   guesses the types.
-- **Smaller only with compression.** With Zstd, Arrow is about 40% smaller than
-  CSV with gzip and 28% smaller than JSON with gzip. Without compression it is
-  larger than CSV (196 against 177.5 MB). NSIWS does not compress Arrow itself:
-  ask for a profile with `zstd`.
+- **Size: it depends on the compression.** With Zstd, Arrow is about 40% smaller
+  than CSV with the gzip of NSIWS itself, which is a fast and weak one. In a
+  second trial ordinary gzip (level 6) brought the same CSV down to 9.4 MB,
+  less than Arrow with Zstd (12.9 MB there). On five public dataflows of the
+  OECD and the IMF the two were about equal in three, and CSV with gzip was
+  much smaller in the two with long texts. Without compression Arrow is larger
+  than CSV (196 against 177.5 MB). NSIWS does not compress Arrow itself: ask
+  for a profile with `zstd`.
 - **Less work for the server:** the Arrow profiles took 18 to 34% less CPU than
   CSV, the database included.
 - **Response time: no general advantage.** Arrow was faster than JSON and not
