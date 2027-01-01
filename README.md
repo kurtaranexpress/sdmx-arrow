@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>Apache Arrow output for the Eurostat NSI Web Service</b><br>
-  Large SDMX responses as typed, compressed columns: less server work, no client parsing, exact decimals.
+  Large SDMX responses as typed columns that a program reads without parsing text.
 </p>
 
 <p align="center">
@@ -13,14 +13,10 @@
   <img alt="licence EUPL-1.1" src="https://img.shields.io/badge/licence-EUPL--1.1-lightgrey">
 </p>
 
-<p align="center">
-  <img src="doc/images/at-a-glance.svg" alt="2 million observations: ready 9.9 s with Arrow against 15.4 s with SDMX-JSON and gzip; server CPU 9.6 s against 16.7 s; 11.5 MB against 15.9 MB; client decode 0.08 s against 1.7 s" width="760">
-</p>
-
-<p align="center">
-  <b><a href="https://github.com/kurtaranexpress/sdmx-arrow/releases/download/v0.1.0/SDMX-Arrow-0.1.0-report.pdf">Read the measurement report (PDF)</a></b>
-  · <a href="https://github.com/kurtaranexpress/sdmx-arrow/releases/download/v0.1.0/SDMX-Arrow-0.1.0-rapor-tr.pdf">Türkçe</a>
-</p>
+In our trial with 2 million observations, turning the received data into a table
+was about 10 times faster with Arrow than with CSV. With compression the
+response is smaller, and the server works less. In response time we saw no
+general advantage. The numbers and their limits are under [Why](#why).
 
 SDMX Arrow is a plug-in for the NSI Web Service that answers one more media
 type, `application/vnd.apache.arrow.stream`. It uses the host's own query,
@@ -57,21 +53,40 @@ characters, and the client parses them back. Arrow skips both steps.
 
 ## Why
 
-- **Statistical offices:** at 2 million observations the server spends 43% less CPU and the
-  response is ready 1.6× sooner than SDMX-JSON with gzip (figure above).
-- **Analysts:** the same data is a table in 0.11 s in DuckDB and 0.16 s in pyarrow, with exact
-  decimals; pandas on SDMX-CSV needs 2.6 s and returns floats.
-- **Receiving institutions:** loading into PostgreSQL takes 3.35 s from Arrow against 4.99 s from
-  SDMX-CSV and 7.66 s from SDMX-ML, and the column types travel with the data.
-- **Data browsers:** a research viewer showed 2 million observations in 1.0 s from Arrow against
-  1.5 s from JSON-stat, with about half the browser memory.
-- **Large code lists:** the wide-dictionary profiles encode code lists of up to 1,048,576 codes;
-  with a 5,000-code dimension the stream shrinks from 2.24 MB to 1.18 MB.
-- **Small queries do not benefit.** Below tens of thousands of observations SDMX-JSON with gzip
-  remains the sensible default.
+What we measured, 1 January 2027: the released 0.1.2 on a stock NSIWS 10.16.0,
+2 million fictional observations, one machine with service, database and client.
 
-All figures come from a synthetic dataflow on 2-vCPU cloud runners, with every answer verified
-against the fixture; method and limits are in the measurement report (`doc/report`).
+| 2 million observations | SDMX-CSV | SDMX-CSV, gzip | SDMX-JSON, gzip | Arrow, dictionary + Zstd |
+|---|---:|---:|---:|---:|
+| Size | 177.5 MB | 19.3 MB | 15.9 MB | 11.5 MB |
+| CPU of service and database | 16.9 s | 17.6 s | 22.9 s | 13.2 s |
+| Response time, median of 10 | 6.9 s | 7.8 s | 13.4 s | 9.4 s |
+| From memory to an Arrow table, median of 5 | 745 ms | 1,024 ms | not measured | 76 ms |
+
+- **Reading: about 10 times faster than CSV** (76 against 745 ms). This is one
+  step only, from the response in memory to a table, with `pyarrow.csv` as the
+  CSV reader, on one core. It is not the time of the whole request. The two
+  tables differ a little: Arrow brings its types and codes, the CSV reader
+  guesses the types.
+- **Smaller only with compression.** With Zstd, Arrow is about 40% smaller than
+  CSV with gzip and 28% smaller than JSON with gzip. Without compression it is
+  larger than CSV (196 against 177.5 MB). NSIWS does not compress Arrow itself:
+  ask for a profile with `zstd`.
+- **Less work for the server:** the Arrow profiles took 18 to 34% less CPU than
+  CSV, the database included.
+- **Response time: no general advantage.** Arrow was faster than JSON and not
+  faster than CSV. The same profile took 8 s in one round and 11 s in another,
+  so differences under 2 s mean nothing.
+- **Small queries do not benefit.** At 50,000 observations Arrow and JSON with
+  gzip have the same size and take about the same time.
+- **Numbers are never rounded.** A value that does not fit the profile stops the
+  stream; see the number limit above.
+
+Not measured: a slow network, real data through a real service, a database on
+another machine. The [measurement report of 0.1.0](https://github.com/kurtaranexpress/sdmx-arrow/releases/download/v0.1.0/SDMX-Arrow-0.1.0-report.pdf)
+([Türkçe](https://github.com/kurtaranexpress/sdmx-arrow/releases/download/v0.1.0/SDMX-Arrow-0.1.0-rapor-tr.pdf))
+of December 2026 compares with JSON on other machines and also covers loading
+into databases and a browser. Its "1.6 times sooner" is against JSON with gzip.
 
 ## Quick start for data users
 

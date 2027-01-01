@@ -486,6 +486,10 @@ synthetic fixture: row counts and an exact decimal sum.
 
 ## 12. Performance characteristics
 
+> Measured in December 2026 with 0.1.0, against JSON. Against SDMX-CSV we saw no
+> general advantage in response time; the newer numbers, with their limits, are in
+> the [README](../README.md#why).
+
 Measured on 2-vCPU GitHub runners with a fictional dataflow of 10,000 series
 (re-acceptance run 50673935036, median of 3); see the measurement report for
 method and full tables. Absolute times depend on the runner; the ratios were
