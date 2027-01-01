@@ -33,6 +33,16 @@ that pandas, polars, DuckDB, R, JavaScript and SQL engines read directly.
 > SDMX product; no production support. Version 0.1 is for installations that
 > serve only published, public data. See [safety and scope](#scope-of-version-01-public-data-only).
 
+> **Number limit: if you do not know your data, start with `;profile=sdmx-text`**
+> (or `;profile=sdmx-text-wide-dict-zstd`, compressed). The type without a profile,
+> `sdmx-zstd`, `sdmx-dict-zstd` and `sdmx-wide-dict-zstd` send the measure as a
+> decimal with at most 18 digits before and 10 after the point. They never round:
+> at the first value that does not fit, the stream stops. The client then sees
+> status 200 and a broken connection. **Do not use the rows that arrived before
+> that; ask again with a text profile.** Among nine public dataflows of the OECD
+> and the IMF that we sent through the encoder, six had such a value; the
+> compressed text profile carried all nine. More under [profiles](#supported-scope-version-01).
+
 ## What is Apache Arrow?
 
 [Apache Arrow](https://arrow.apache.org/) is an open standard for tables: typed
@@ -90,7 +100,9 @@ resp   <- httr2::req_perform(httr2::req_headers(httr2::request(url), Accept = ac
 table  <- arrow::read_ipc_stream(httr2::resp_body_raw(resp))
 ```
 
-A response is complete only if it ends with the Arrow end-of-stream marker.
+A response is complete only if it ends with the Arrow end-of-stream marker;
+never use one that does not. If it stops, a value may be beyond the
+[number limit](#supported-scope-version-01): ask with `;profile=sdmx-text`.
 Tested examples for pyarrow, pandas, polars, DuckDB and R, with a fictional
 sample stream for trying them offline, are in [`examples`](examples/README.md).
 If the server does not offer Arrow for a query, it answers with its usual 406.
