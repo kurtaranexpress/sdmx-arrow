@@ -453,7 +453,7 @@ service port-forward, not ingress). See the
 | DuckDB | `duckdb.sql("SELECT … FROM table")` on the Arrow table, or `INSERT … SELECT` | decimals exact |
 | PostgreSQL | ADBC `adbc_ingest` (binary COPY) | types carried over |
 | R | `arrow::read_ipc_stream(raw_body)` | decimals become doubles; dictionaries become factors |
-| JavaScript | `apache-arrow` `tableFromIPC`, with a Zstandard codec registered | v1 uses Int8 dictionaries |
+| JavaScript | `apache-arrow` `tableFromIPC`, with a Zstandard codec registered | v1 uses Int8 dictionaries. A decimal comes without its scale and without an error (1.255 as 12550000000, seen with 21.2.0): use `value.valueOf(type.scale)` or a float64 profile |
 
 Checklist for client code:
 

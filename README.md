@@ -22,7 +22,10 @@ SDMX Arrow is a plug-in for the NSI Web Service that answers one more media
 type, `application/vnd.apache.arrow.stream`. It uses the host's own query,
 mapping and data-retrieval path, so nothing changes for existing users and
 formats. Clients that ask for Arrow get the observations as an Arrow IPC stream
-that pandas, polars, DuckDB, R, JavaScript and SQL engines read directly.
+that pandas, polars, DuckDB, R and SQL engines read directly. JavaScript reads
+it too, but its Arrow library does not apply the scale of a decimal: 1.255
+arrives as 12550000000 without an error. In JavaScript ask for
+`;profile=sdmx-float64`, or read each value with `value.valueOf(type.scale)`.
 
 > **Independent experimental work, version 0.1.**
 > Target: exact stock NSIWS 10.16.0 on .NET 10. Not an official Eurostat or
